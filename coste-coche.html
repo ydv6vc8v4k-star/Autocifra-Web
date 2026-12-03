@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparador de coste total de dos coches | AutoCifra</title>
+<meta name="description" content="Compara dos coches por coste total, mensual y por kilómetro. Incluye compra, reventa, combustible o luz, seguro y mantenimiento.">
+<link rel="canonical" href="https://autocifra.es/coste-coche.html">
+<style>
+:root{color-scheme:dark;--bg:#111718;--panel:#1b2527;--line:#415052;--ink:#f6faf8;--soft:#bfceca;--mint:#b6f981}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+header,main,footer{max-width:70rem;margin:auto;padding:1rem clamp(1rem,4vw,2rem)}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
+a{color:inherit}header a{font-weight:750}.logo{font-size:1.35rem;text-decoration:none}.logo span{color:var(--mint)}
+h1{font-size:clamp(2.6rem,7vw,5.3rem);line-height:1;letter-spacing:-.07em;margin:2.3rem 0 1rem;max-width:16ch}
+h2{line-height:1.15;letter-spacing:-.035em;font-size:clamp(1.5rem,4vw,2.1rem);margin:.4rem 0 .7rem}p{margin:.5rem 0 1rem}.intro{max-width:65ch;color:var(--soft)}
+.comparison,.shared,.field-grid,.methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+fieldset,.result,.method{margin:0;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:clamp(.85rem,3vw,1.5rem)}
+legend{font-weight:800;font-size:1.2rem;padding:0 .4rem}.shared{margin:1rem 0 1.5rem}
+label{display:grid;gap:.22rem;font-size:.95rem;font-weight:650}input,select{width:100%;min-width:0;border:1px solid #6d807d;border-radius:.5rem;padding:.65rem;background:#111b1c;color:var(--ink);font:inherit}
+.buttons{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.2rem 0}
+button{background:var(--mint);color:#182218;border:1px solid transparent;border-radius:.55rem;padding:.65rem 1rem;font:inherit;font-weight:750;cursor:pointer}
+button.secondary{color:var(--ink);background:var(--panel);border-color:#6d807d}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}.result{border-color:var(--mint);margin:1.2rem 0 2rem}.result>p{font-weight:700;color:var(--mint)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:right;border-top:1px solid var(--line);padding:.55rem .35rem;overflow-wrap:anywhere}th:first-child{text-align:left}
+.methods{margin:1.25rem 0}.method p,.method li,footer{color:var(--soft)}footer a{margin-right:1rem}footer{border-top:1px solid var(--line)}
+@media(max-width:43rem){.comparison,.methods{grid-template-columns:1fr}}@media(max-width:26rem){.field-grid,.shared{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="./">AUTO<span>CIFRA</span></a><a href="Calculadora.html">Calculadora de viajes</a></header>
+<main>
+<h1>¿Qué coche te cuesta menos de verdad?</h1>
+<p class="intro">Compara dos vehículos durante el mismo periodo. Verás cuánto pesa la pérdida de valor, cuánto gastarías en energía y qué opción sale mejor con tu kilometraje. Los datos se calculan aquí, sin cuenta.</p>
+<form id="cost-form">
+<div class="shared">
+<label>Kilómetros al año<input id="km" type="number" min="1" max="300000" value="15000" required></label>
+<label>Años de uso<input id="years" type="number" min="1" max="30" value="5" required></label>
+</div>
+<div class="comparison" id="vehicles"></div>
+<div class="buttons"><button>Comparar costes</button><button type="button" class="secondary" id="example">Cargar ejemplo</button><button type="button" class="secondary" id="download" disabled>Descargar CSV</button></div>
+</form>
+<section class="result" id="result" aria-live="polite" hidden>
+<h2>Resultado de la comparación</h2><p id="verdict"></p>
+<table><thead><tr><th scope="col">Concepto</th><th scope="col" id="name-a">Coche A</th><th scope="col" id="name-b">Coche B</th></tr></thead><tbody id="metrics"></tbody></table>
+</section>
+<div class="methods">
+<section class="method"><h2>Qué entra en la cuenta</h2><p>Al precio de compra le restamos el valor de reventa. Sumamos el seguro, el mantenimiento, los demás gastos anuales y el coste de energía de todos los kilómetros.</p><p>Puedes poner el total de intereses y comisiones en «Financiación». No pongas la suma de las cuotas, porque el precio de compra ya incluye el principal.</p><p>Estima el valor de reventa con modelos de edad y kilometraje similares. Si vas a comparar un coche que ya tienes con otro, usa su valor de venta actual como precio de partida.</p></section>
+<section class="method"><h2>Haz una prueba con tus recorridos</h2><p>Usa el consumo que observas en tus viajes habituales y el precio de gasolina o electricidad que realmente pagas. En un eléctrico, utiliza los kWh facturados si quieres incluir las pérdidas de carga.</p><p>Prueba un kilometraje bajo y otro alto. Así puedes ver cuándo el ahorro de energía compensa una compra más cara. Los precios del ejemplo son supuestos editables.</p><p><a href="Calculadora.html">Calcula el coste de un viaje concreto</a> o <a href="gasolineras.html">consulta las gasolineras</a>.</p></section>
+</div>
+</main>
+<footer><a href="./">AutoCifra</a><a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso legal</a><a href="mailto:Autocifra.es@autocifra.es">Contacto</a></footer>
+<script>
+const get = id => document.getElementById(id);
+const keys = ["buy","sell","consumption","price","insurance","service","extra","finance"];
+const labels = ["Precio de compra (€)","Reventa al final (€)","Consumo (L/100 km)","Precio (€/L)","Seguro al año (€)","Mantenimiento al año (€)","Otros gastos al año (€)","Intereses y comisiones totales (€)"];
+const examples = [
+  {name:"Gasolina",fuel:"liquid",values:[21000,10500,6.5,1.60,500,450,200,0]},
+  {name:"Eléctrico",fuel:"electric",values:[29000,13000,17,0.22,600,300,150,0]}
+];
+const panels = ["A","B"].map(letter => {
+  const fieldset = document.createElement("fieldset");
+  fieldset.innerHTML = '<legend>Coche ' + letter + '</legend><div class="field-grid"><label>Nombre<input data-name maxlength="35" placeholder="Coche ' + letter + '"></label><label>Energía<select data-energy><option value="liquid">Combustible</option><option value="electric">Electricidad</option></select></label>'
+    + keys.map((key,i) => '<label><span data-label="' + key + '">' + labels[i] + '</span><input data-key="' + key + '" type="number" min="0" max="1000000" step="any" value="0" required></label>').join("") + '</div>';
+  get("vehicles").append(fieldset);
+  return fieldset;
+});
+const euros = new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"});
+let exportRows = null;
+function updateUnits(panel) {
+  const electric = panel.querySelector("[data-energy]").value === "electric";
+  panel.querySelector('[data-label="consumption"]').textContent = electric ? "Consumo (kWh/100 km)" : labels[2];
+  panel.querySelector('[data-label="price"]').textContent = electric ? "Precio (€/kWh)" : labels[3];
+}
+function example() {
+  get("km").value = 15000;
+  get("years").value = 5;
+  panels.forEach((panel,i) => {
+    const data = examples[i];
+    panel.querySelector("[data-name]").value = data.name;
+    panel.querySelector("[data-energy]").value = data.fuel;
+    keys.forEach((key,j) => { panel.querySelector('[data-key="' + key + '"]').value = data.values[j]; });
+    updateUnits(panel);
+  });
+  calculate();
+}
+function calculate() {
+  const years = get("years").valueAsNumber;
+  const distance = get("km").valueAsNumber * years;
+  const cars = panels.map((panel,i) => {
+    const n = Object.fromEntries(keys.map(key => [key,panel.querySelector('[data-key="' + key + '"]').valueAsNumber]));
+    const value = n.buy - n.sell;
+    const energy = distance * n.consumption * n.price / 100;
+    const recurring = (n.insurance + n.service + n.extra) * years;
+    const total = value + energy + recurring + n.finance;
+    return {name:panel.querySelector("[data-name]").value.trim() || "Coche " + (i ? "B" : "A"),
+      values:[value,energy,recurring,n.finance,total,total / (years * 12),total / distance],total};
+  });
+  const difference = Math.abs(cars[0].total - cars[1].total);
+  const cheaper = cars[cars[0].total <= cars[1].total ? 0 : 1].name;
+  get("verdict").textContent = difference < .005 ? "Ambos coches tienen el mismo coste estimado." : cheaper + " cuesta " + euros.format(difference) + " menos durante el periodo.";
+  get("name-a").textContent = cars[0].name;
+  get("name-b").textContent = cars[1].name;
+  const rows = ["Pérdida de valor","Combustible o electricidad","Gastos anuales acumulados","Coste de financiación","Coste total","Coste mensual","Coste por km"];
+  exportRows = [["Concepto",...cars.map(car => car.name)],["Años",years,years],["Kilómetros totales",distance,distance]];
+  get("metrics").replaceChildren(...rows.map((label,i) => {
+    const row = document.createElement("tr");
+    const heading = document.createElement("th");
+    heading.scope = "row";
+    heading.textContent = label;
+    row.append(heading);
+    for (const car of cars) row.insertCell().textContent = euros.format(car.values[i]);
+    exportRows.push([label,...cars.map(car => car.values[i].toFixed(2).replace(".",","))]);
+    return row;
+  }));
+  get("result").hidden = false;
+  get("download").disabled = false;
+}
+get("cost-form").addEventListener("submit",event => {event.preventDefault();calculate();});
+get("cost-form").addEventListener("input",() => {
+  panels.forEach(updateUnits);
+  get("result").hidden = true;
+  get("download").disabled = true;
+});
+get("example").addEventListener("click",example);
+get("download").addEventListener("click",() => {
+  const cell = value => {
+    let text = String(value);
+    if (/^[=+@-]/.test(text) && !/^-?\d+(,\d+)?$/.test(text)) text = "'" + text;
+    return '"' + text.replaceAll('"','""') + '"';
+  };
+  const csv = exportRows.map(row => row.map(cell).join(";")).join("\r\n");
+  const url = URL.createObjectURL(new Blob(["\ufeff" + csv],{type:"text/csv;charset=utf-8"}));
+  const download = document.createElement("a");
+  download.href = url;
+  download.download = "autocifra-comparacion.csv";
+  download.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+});
+example();
+</script>
+</body>
+</html>

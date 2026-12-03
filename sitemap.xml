@@ -10,7 +10,7 @@
     <loc>https://autocifra.es/rutas.html</loc>
   </url>
   <url>
-    <loc>https://autocifra.es/calculadora.html</loc>
+    <loc>https://autocifra.es/Calculadora.html</loc>
   </url>
   <url>
     <loc>https://autocifra.es/gasolineras.html</loc>
@@ -26,5 +26,8 @@
   </url>
   <url>
     <loc>https://autocifra.es/cookies.html</loc>
+  </url>
+  <url>
+    <loc>https://autocifra.es/coste-coche.html</loc>
   </url>
 </urlset>
