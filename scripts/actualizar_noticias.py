@@ -43,19 +43,24 @@ def fetch_feed(category, term):
 
 
 def main():
-    by_link = {}
+    by_category = {}
     for category, term in FEEDS.items():
         try:
             articles = fetch_feed(category, term)
         except (OSError, ET.ParseError) as error:
             print(f"Error en feed {category}: {error}")
             continue
-        print(f"{category}: {len(articles)} noticias")
-        for article in articles:
-            by_link.setdefault(article["link"], article)
-    if not by_link:
+        latest = sorted(articles, key=lambda item: item["pubDate"], reverse=True)
+        unique = {item["link"]: item for item in reversed(latest)}
+        by_category[category] = sorted(unique.values(), key=lambda item: item["pubDate"], reverse=True)[:12]
+        print(f"{category}: {len(by_category[category])} noticias")
+    if not any(by_category.values()):
         raise RuntimeError("No se recibieron noticias. Se conserva el último archivo válido.")
-    articles = sorted(by_link.values(), key=lambda item: item["pubDate"], reverse=True)[:60]
+    previous = json.loads(OUTPUT.read_text(encoding="utf-8")).get("noticias", []) if OUTPUT.exists() else []
+    for category in FEEDS:
+        if not by_category.get(category):
+            by_category[category] = [item for item in previous if item.get("category") == category][:12]
+    articles = [item for category in FEEDS for item in by_category[category]]
     data = {"updated": datetime.now(timezone.utc).isoformat(),
             "count": len(articles), "noticias": articles}
     OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
