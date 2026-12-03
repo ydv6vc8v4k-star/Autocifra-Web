@@ -522,10 +522,11 @@
       <a class="brand" href="/">Auto<span>Cifra</span></a>
       <nav class="nav-links" aria-label="Navegación principal">
         <a href="/">Inicio</a>
-        <a href="/calculadora.html">Calculadora</a>
+        <a href="/Calculadora.html">Calculadora</a>
         <a href="/rutas.html">Rutas</a>
         <a href="/Garaje.html">Mi garaje</a>
-        <a href="/noticias.html" class="active">Noticias</a>
+        <a href="/guias.html">Guías</a>
+          <a href="/noticias.html" class="active">Noticias</a>
       </nav>
     </div>
   </header>
@@ -605,7 +606,7 @@
       <p>Actualidad del motor, tecnología y conducción.</p>
       <div class="footer-links">
         <a href="/">Inicio</a>
-        <a href="/calculadora.html">Calculadora</a>
+        <a href="/Calculadora.html">Calculadora</a>
         <a href="/rutas.html">Rutas</a>
       </div>
     </div>
@@ -885,24 +886,32 @@
         </div>`;
 
       try {
-        const response = await fetch("/noticias.json?v=" + Date.now(), {
-          cache: "no-store"
-        });
-
-        if (!response.ok) {
-          throw new Error("No se ha podido cargar noticias.json");
+        const feeds = [
+          "https://raw.githubusercontent.com/ydv6vc8v4k-star/Autocifra-Web/main/noticias.json",
+          "/noticias.json"
+        ];
+        let data;
+        let items;
+        for (const feed of feeds) {
+          try {
+            const response = await fetch(feed, { signal: AbortSignal.timeout(4500) });
+            if (!response.ok) continue;
+            const candidate = await response.json();
+            const list = candidate.noticias ?? candidate.news;
+            if (!Array.isArray(list) || !list.length) continue;
+            data = candidate;
+            items = list;
+            break;
+          } catch {
+            // Si el origen del repositorio falla, probar la copia publicada.
+          }
         }
-
-        const data = await response.json();
-
-        if (!Array.isArray(data.news)) {
-          throw new Error("El archivo JSON no contiene una lista de noticias válida");
-        }
+        if (!items) throw new Error("No hay noticias disponibles");
 
         // Evitar duplicados visibles por título o enlace.
         const seen = new Set();
 
-        allNews = data.news.filter(item => {
+        allNews = items.filter(item => {
           const title = safeText(item.title).toLowerCase();
           const link = safeText(item.link).toLowerCase();
           const key = link || title;

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guías de coche y mantenimiento | AutoCifra</title>
+<meta name="description" content="Busca guías prácticas para revisar los neumáticos, entender el consumo y calcular el coste de un coche o un viaje.">
+<link rel="canonical" href="https://autocifra.es/guias.html">
+<style>
+:root{color-scheme:dark;--base:#111718;--card:#1b2527;--mint:#b6f981;--text:#f6faf8;--soft:#bfceca;--line:#415052}
+*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--text);font:1rem/1.6 system-ui,sans-serif}
+header,main,footer{max-width:65rem;margin:auto;padding:1.2rem clamp(1rem,4vw,2rem)}
+header,nav,footer{display:flex;align-items:center;gap:.55rem 1rem;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid var(--line)}
+a{color:inherit}nav a{font-weight:650}.brand{font-size:1.35rem;text-decoration:none;font-weight:850}.brand span{color:var(--mint)}
+h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1;letter-spacing:-.07em;margin:2.2rem 0 .7rem}h2{font-size:clamp(1.35rem,4vw,1.75rem);line-height:1.2;margin:.3rem 0}
+p,li{color:var(--soft)}.search{display:grid;gap:.35rem;margin:1.5rem 0}.search input{padding:.75rem;border-radius:.6rem;border:1px solid #6d807d;background:var(--card);color:var(--text);font:inherit;width:100%}:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.guide{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:clamp(.85rem,3vw,1.4rem);min-width:0;scroll-margin-top:1rem}.topic{color:var(--mint);font-size:.875rem;font-weight:750}.guide a{color:var(--mint)}ol{padding-left:1.3rem}li+li{margin-top:.35rem}footer{margin-top:1.2rem;border-top:1px solid var(--line)}
+@media(max-width:42rem){.guides{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">AUTO<span>CIFRA</span></a><nav aria-label="Principal"><a href="coste-coche.html">Comparar coches</a><a href="noticias.html">Noticias</a></nav></header>
+<main>
+<h1>Guías para conductores</h1>
+<p>Busca por lo que te ocurre o por lo que quieres calcular.</p>
+<div class="search"><label for="guide-search">Buscar una guía</label><input id="guide-search" type="search" placeholder="Ej. presión baja, diésel, peajes" aria-describedby="search-status"><div id="search-status" aria-live="polite"></div></div>
+<div class="guides" id="guides">
+<article class="guide" id="presion-neumaticos" data-search="ruedas presión baja inflar aire cubierta tpms sensor pinchazo neumático desinflado">
+<span class="topic">Mantenimiento</span><h2>Cómo comprobar la presión de los neumáticos</h2>
+<p>Una rueda baja de presión se comprueba con un manómetro. La apariencia de la rueda por sí sola puede engañar.</p>
+<ol><li>Busca la presión recomendada para tu carga en la etiqueta del coche o en su manual. Puede cambiar entre ejes.</li><li>Mide con los neumáticos fríos. Ajusta cada rueda según el valor indicado para ese eje.</li><li>Si la misma rueda pierde presión otra vez o encuentras un daño visible, pide una revisión. Si está claramente desinflada, evita circular sobre ella.</li></ol>
+<p><a href="https://revista.dgt.es/es/motor/noticias/2020/07JULIO/0710-Revision-Neumaticos.shtml">Fuente: DGT, revisión de neumáticos</a></p>
+</article>
+<article class="guide" id="consumo-real" data-search="consumo alto combustible gasolina diésel litros gasta mucho repostaje depósito l/100 km">
+<span class="topic">Combustible</span><h2>Cómo medir el consumo real del coche</h2>
+<p>Un cálculo entre dos llenados comparables te da una referencia para presupuestar tus recorridos.</p>
+<ol><li>Llena el depósito y apunta el kilometraje o pon a cero el contador parcial.</li><li>En el siguiente llenado, registra los litros y los kilómetros transcurridos.</li><li>Divide los litros por los kilómetros y multiplica por 100. Con 36 litros en 600 km, el consumo es de 6 L/100 km.</li></ol>
+<p>Repite la medición para comparar trayectos similares. Deja aparte los depósitos parciales hasta completar el siguiente llenado.</p>
+</article>
+<article class="guide" id="presupuesto-viaje" data-search="precio viaje gasolina motores gastos viaje carretera ida vuelta peajes parking aparcamiento pasajeros compartir">
+<span class="topic">Viajes</span><h2>Cómo presupuestar un viaje en coche</h2>
+<p>Un presupuesto útil incluye la vuelta y los costes que no dependen del depósito.</p>
+<ol><li>Suma ida, vuelta y desvíos previstos. Multiplica los kilómetros por el consumo y divide entre 100.</li><li>Multiplica los litros por el precio que prevés pagar. Añade peajes y aparcamiento.</li><li>Si repartís gastos, acordad si se divide entre todos los ocupantes o entre quienes aportan.</li></ol>
+<p>Con 420 km, un consumo de 6 L/100 km y 1,60 €/L, el combustible son 40,32 €. Con 12 € de peajes, el total sube a 52,32 €. <a href="Calculadora.html">Calcula tu viaje</a>.</p>
+</article>
+<article class="guide" id="compra-coche" data-search="comprar coche usado segunda mano eléctrico gasolina híbrido diésel seguro revisiones financiación depreciación coste mensual">
+<span class="topic">Compra</span><h2>Qué gastos comparar antes de comprar un coche</h2>
+<p>Dos ofertas con precios de compra parecidos pueden quedar lejos al sumar cinco años de uso.</p>
+<ol><li>Parte del precio final y estima un valor de reventa con modelos de edad y kilometraje parecidos.</li><li>Pide una cotización de seguro para cada vehículo. Añade el coste anual de mantenimiento y aparcamiento.</li><li>Prueba dos kilometrajes y dos precios de energía. Si hay financiación, suma intereses y comisiones para evitar contar dos veces el precio del coche.</li></ol>
+<p><a href="coste-coche.html">Compara los dos coches en AutoCifra</a>.</p>
+</article>
+</div>
+<p id="no-guide" hidden>Por ahora no tenemos una guía para esa búsqueda. Prueba con un síntoma o una palabra más corta. También puedes <a href="mailto:Autocifra.es@autocifra.es?subject=Sugerencia%20de%20gu%C3%ADa">sugerir una guía</a>.</p>
+</main>
+<footer><a href="/">Inicio</a><a href="noticias.html">Noticias</a><a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso legal</a></footer>
+<script>
+const search = document.getElementById("guide-search");
+function normalize(text) {
+  return text.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/[^a-z0-9]+/g, " ").trim();
+}
+const articles = [...document.querySelectorAll(".guide")].map(article => ({
+  article,
+  text: normalize(article.textContent + " " + article.dataset.search)
+}));
+function filterGuides() {
+  const stop = new Set(["como","que","el","la","los","las","un","una","mi","me","de","del","por","para","se","en"]);
+  const terms = normalize(search.value).split(" ").filter(term => term && !stop.has(term));
+  let visible = 0;
+  for (const {article,text} of articles) {
+    article.hidden = !terms.every(term => text.includes(term));
+    if (!article.hidden) visible++;
+  }
+  document.getElementById("no-guide").hidden = visible > 0;
+  document.getElementById("search-status").textContent = visible === 1 ? "1 guía" : visible + " guías";
+}
+search.addEventListener("input",filterGuides);
+search.value = new URLSearchParams(location.search).get("q") || "";
+filterGuides();
+</script>
+</body>
+</html>

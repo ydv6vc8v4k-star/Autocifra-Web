@@ -1,6 +1,20 @@
-
 {
-  "updated": "",
-  "count": 0,
-  "noticias": []
+  "updated": "2026-12-03T00:00:00Z",
+  "count": 2,
+  "noticias": [
+    {
+      "title": "La DGT actualiza los estados de vialidad invernal por nieve y hielo",
+      "link": "https://www.dgt.es/comunicacion/notas-de-prensa/20261119-actualizacion-estados-de-vialidad-por-meteorologia-adversa/",
+      "source": "DGT",
+      "pubDate": "2026-11-19T12:00:00Z",
+      "category": "Coches"
+    },
+    {
+      "title": "Vialidad invernal: dónde consultar las restricciones vigentes",
+      "link": "https://www.dgt.es/muevete-con-seguridad/conoce-las-normas-de-trafico/normativa-para-gestion-del-trafico-y-movilidad/",
+      "source": "DGT",
+      "pubDate": "",
+      "category": "Tecnología"
+    }
+  ]
 }
