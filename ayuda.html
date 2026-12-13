@@ -201,13 +201,15 @@ footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:#66
  .feature-main:after{font-size:110px;right:5px;bottom:-20px}
 }
 </style>
+<style>.ac-policy-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem .6rem;padding:1rem;max-width:100%;font:14px/1.6 system-ui,sans-serif;color:#bfcad7}.ac-policy-nav a{color:inherit;text-decoration:underline}.ac-skip{position:fixed;left:8px;top:8px;transform:translateY(-180%);z-index:10000;padding:10px;background:#fff;color:#111;font-weight:700}.ac-skip:focus{transform:none}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #58baff;outline-offset:3px}.ac-example{max-width:70rem;margin:1.25rem auto;padding:1.1rem;border:1px solid #46515e;border-radius:12px;overflow-wrap:anywhere}.ac-example h2{margin-bottom:.5rem}.ac-example p{line-height:1.6} @media(max-width:400px){.ac-policy-nav{overflow-wrap:anywhere}.ac-example{padding:.8rem} } </style>
 </head>
 
 <body>
+<a class="ac-skip" href="#ac-main">Saltar al contenido</a>
 <div class="layout">
 <aside class="sidebar" id="sidebar">
   <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menú">☰</button>
-  <a href="index.html" class="brand">
+  <a href="/" class="brand">
     <div class="brand-name">Auto<span>Cifra</span></div>
     <div class="brand-sub">CENTRO DEL MOTOR</div>
   </a>
@@ -225,7 +227,7 @@ footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:#66
     <a class="nav-item" href="Garaje.html"><span class="nav-icon">▣</span> Mi Garaje</a>
     <a class="nav-item" href="fallos.html"><span class="nav-icon">⌁</span> Diagnóstico OBD</a>
     <a class="nav-item" href="/Calculadora.html"><span class="nav-icon">◫</span> Calculadora</a>
-    <a class="nav-item" href="index.html"><span class="nav-icon">↗</span> AutoCifra.es</a>
+    <a class="nav-item" href="/"><span class="nav-icon">↗</span> AutoCifra.es</a>
   </nav>
 
   <div class="sidebar-note">
@@ -241,7 +243,7 @@ footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:#66
   <a href="Garaje.html">Mi cuenta ↗</a>
 </header>
 
-<main class="content">
+<main class="content" id="ac-main">
 
 <section class="page active" id="page-home">
   <div class="hero">
@@ -386,8 +388,9 @@ footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:#66
   <article class="article" id="articleView" hidden><span class="back" id="backStories">← Volver a los artículos</span><div id="articleContent"></div></article>
 </section>
 
+<section class="ac-example"><h2>De la duda al siguiente paso</h2><p>Si quieres entender un problema, primero selecciona el tipo de vehículo y tema. Para estimar costes utiliza el comparador; para un aviso de avería, registra el síntoma antes de buscar información.</p><p><strong>Limitaciones:</strong> La selección del vehículo sirve para orientar la consulta, no para sustituir el manual específico. La información de seguridad y mantenimiento debe contrastarse con el fabricante. <a href="guias.html">Consulta las guías prácticas</a>.</p></section>
 </main>
-<footer>AutoCifra · Más motor. Más control. Más carretera.</footer>
+<footer>AutoCifra · Más motor. Más control. Más carretera.<nav class="ac-policy-nav" aria-label="Enlaces útiles y legales"><a href="/">Inicio</a> · <a href="/guias.html">Guías</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/cookies.html">Cookies</a> · <a href="/#configurar-cookies">Configurar cookies</a> · <a href="/#contacto">Contacto</a></nav></footer>
 </div>
 </div>
 

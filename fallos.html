@@ -186,14 +186,16 @@ footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
   .tab{padding:11px 12px}
 }
 </style>
+<style>.ac-policy-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem .6rem;padding:1rem;max-width:100%;font:14px/1.6 system-ui,sans-serif;color:#bfcad7}.ac-policy-nav a{color:inherit;text-decoration:underline}.ac-skip{position:fixed;left:8px;top:8px;transform:translateY(-180%);z-index:10000;padding:10px;background:#fff;color:#111;font-weight:700}.ac-skip:focus{transform:none}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #58baff;outline-offset:3px}.ac-example{max-width:70rem;margin:1.25rem auto;padding:1.1rem;border:1px solid #46515e;border-radius:12px;overflow-wrap:anywhere}.ac-example h2{margin-bottom:.5rem}.ac-example p{line-height:1.6} @media(max-width:400px){.ac-policy-nav{overflow-wrap:anywhere}.ac-example{padding:.8rem} } </style>
 </head>
 
 <body>
+<a class="ac-skip" href="#ac-main">Saltar al contenido</a>
 <header>
   <nav class="container">
-    <a class="logo" href="index.html">AUTO<span>CIFRA</span></a>
+    <a class="logo" href="/">AUTO<span>CIFRA</span></a>
     <div class="nav-links">
-      <a href="index.html">Inicio</a>
+      <a href="/">Inicio</a>
       <a href="Garaje.html">Mi garaje</a>
       <a href="rutas.html">Rutas</a>
       <a href="/Calculadora.html">Calculadoras</a>
@@ -203,7 +205,7 @@ footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
   </nav>
 </header>
 
-<main>
+<main id="ac-main">
 <section class="hero">
   <div class="container">
     <div class="eyebrow">Centro de diagnóstico AutoCifra</div>
@@ -560,15 +562,16 @@ footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
   </div>
 </div>
 </section>
+<section class="ac-example"><h2>Prepara una consulta útil para el taller</h2><p>Apunta el código OBD exacto, cuándo se encendió el aviso, el contexto en que aparece el síntoma y si observas cambios de temperatura, frenada o dirección. Conserva la información para que el profesional pueda contrastarla.</p><p><strong>Limitaciones:</strong> El código o el síntoma no prueba por sí solo qué pieza falla. No borres avisos ni sustituyas componentes sin diagnóstico. Si está afectada la seguridad del vehículo, no continúes conduciendo hasta recibir indicaciones de un profesional.</p></section>
 </main>
 
 <footer>
   <div class="container">
     <span>© 2026 AutoCifra · Herramientas para el mundo del motor</span>
     <span>Información orientativa. No sustituye una diagnosis profesional.</span>
-    <a href="index.html">← Volver al inicio</a>
+    <a href="/">← Volver al inicio</a>
   </div>
-</footer>
+<nav class="ac-policy-nav" aria-label="Enlaces útiles y legales"><a href="/">Inicio</a> · <a href="/guias.html">Guías</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/cookies.html">Cookies</a> · <a href="/#configurar-cookies">Configurar cookies</a> · <a href="/#contacto">Contacto</a></nav></footer>
 
 <script>
 "use strict";

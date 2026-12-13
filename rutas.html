@@ -264,9 +264,11 @@ font-size:11px
 .view{padding-top:16px}
 }
 </style>
+<style>.ac-policy-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem .6rem;padding:1rem;max-width:100%;font:14px/1.6 system-ui,sans-serif;color:#bfcad7}.ac-policy-nav a{color:inherit;text-decoration:underline}.ac-skip{position:fixed;left:8px;top:8px;transform:translateY(-180%);z-index:10000;padding:10px;background:#fff;color:#111;font-weight:700}.ac-skip:focus{transform:none}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #58baff;outline-offset:3px}.ac-example{max-width:70rem;margin:1.25rem auto;padding:1.1rem;border:1px solid #46515e;border-radius:12px;overflow-wrap:anywhere}.ac-example h2{margin-bottom:.5rem}.ac-example p{line-height:1.6} @media(max-width:400px){.ac-policy-nav{overflow-wrap:anywhere}.ac-example{padding:.8rem} } </style>
 </head>
 
 <body>
+<a class="ac-skip" href="#ac-main">Saltar al contenido</a>
 
 <header>
 <div class="wrap nav">
@@ -284,7 +286,7 @@ font-size:11px
 </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="ac-main">
 
 <section class="hero">
 <div>
@@ -434,20 +436,21 @@ Estimación basada en los datos introducidos. No incluye peajes, aparcamiento, d
 <section class="view" id="saved">
 <div class="eyebrow">TU HISTORIAL PERSONAL</div>
 <h2 style="font:700 22px Orbitron">Mis rutas guardadas</h2>
-<p class="sub">Sin iniciar sesión se guardan en este dispositivo. Con sesión iniciada se sincronizan con Supabase si has creado la tabla indicada.</p>
+<p class="sub">Sin iniciar sesión se guardan en este dispositivo. Con sesión iniciada se sincronizan con Supabase si el servicio está disponible.</p>
 <div class="cards" id="savedCards"></div>
 </section>
 
+<section class="ac-example"><h2>Cómo preparar el recorrido</h2><p>Introduce origen, destino y paradas en el orden del viaje. La distancia se calcula con el servicio de rutas por carretera; añade la vuelta si vas a presupuestar un viaje de ida y regreso.</p><p><strong>Limitaciones:</strong> No utiliza tráfico en directo ni garantiza que una carretera esté abierta o permitida para tu vehículo. Antes de salir contrasta restricciones, estado de carretera y peajes. Si falla el mapa, puedes <a href="Calculadora.html">calcular manualmente el presupuesto</a>.</p></section>
 </main>
 
 <footer>
 <div class="wrap">© AutoCifra · Mapas © OpenStreetMap · Rutas mediante OSRM</div>
-</footer>
+<nav class="ac-policy-nav" aria-label="Enlaces útiles y legales"><a href="/">Inicio</a> · <a href="/guias.html">Guías</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/cookies.html">Cookies</a> · <a href="/#configurar-cookies">Configurar cookies</a> · <a href="/#contacto">Contacto</a></nav></footer>
 
 <script>
 const SUPABASE_URL='https://fcwriuxqiywkjyjpkfvp.supabase.co',
 SUPABASE_KEY='sb_publishable_buxMEbnIal4pEVYeIdNrgA_e31HryJb',
-db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+db=window.supabase ? window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY) : null;
 
 let user=null,map,layer=null,pins=[],last=null,vehicles=[];
 
@@ -460,18 +463,20 @@ function say(t){$('status').textContent=t}
 function tab(n){
 document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===n));
 document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===n));
-if(n==='planner')setTimeout(()=>map.invalidateSize(),100);
+if(n==='planner' && map)setTimeout(()=>map.invalidateSize(),100);
 if(n==='saved')showSaved();
 if(n==='costs')calcCost();
 }
 
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 
+if(window.L){
 map=L.map('map').setView([39.47,-0.38],7);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
 maxZoom:19,
 attribution:'© OpenStreetMap'
 }).addTo(map);
+}else{say('El mapa no está disponible. Puedes usar el cálculo manual de costes.');$('calculate').disabled=true;}
 
 function addStop(v=''){
 let d=document.createElement('div');
@@ -484,7 +489,7 @@ $('addStop').onclick=()=>addStop();
 
 async function geo(q){
 let r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q='+encodeURIComponent(q),{
-headers:{'Accept-Language':'es'}
+headers:{'Accept-Language':'es'},signal:AbortSignal.timeout(12000)
 });
 if(!r.ok)throw Error('No se pudo buscar '+q);
 let a=await r.json();
@@ -515,12 +520,12 @@ b.textContent='CALCULANDO…';
 
 try{
 let coords=[];
-for(let p of places)coords.push(await geo(p));
+for(let i=0;i<places.length;i++){if(i)await new Promise(resolve=>setTimeout(resolve,1100));coords.push(await geo(places[i]));}
 
 let u='https://router.project-osrm.org/route/v1/driving/'+coords.map(c=>c.join(',')).join(';')+'?overview=full&geometries=geojson';
-let res=await fetch(u),j=await res.json();
+let res=await fetch(u,{signal:AbortSignal.timeout(15000)}),j=await res.json();
 
-if(j.code!=='Ok')throw Error('No se encontró un recorrido.');
+if(!res.ok||j.code!=='Ok'||!j.routes?.length)throw Error('No se encontró un recorrido.');
 
 let r=j.routes[0];
 
@@ -535,8 +540,8 @@ cons:Number($('consumption').value)||0,
 price:Number($('price').value)||0
 };
 
-if(layer)map.removeLayer(layer);
-pins.forEach(p=>map.removeLayer(p));
+if(layer && map)map.removeLayer(layer);
+if(map)pins.forEach(p=>map.removeLayer(p));
 
 layer=L.geoJSON(r.geometry,{style:{color:'#ff642e',weight:5}}).addTo(map);
 
@@ -585,7 +590,7 @@ $('stops').innerHTML='';
 last=null;
 
 if(layer)map.removeLayer(layer);
-pins.forEach(p=>map.removeLayer(p));
+if(map)pins.forEach(p=>map.removeLayer(p));
 pins=[];
 
 $('km').textContent='— km';
@@ -600,12 +605,13 @@ function calcCost(){
 let km=Number($('cKm').value);
 let use=Number($('cUse').value);
 let price=Number($('cPrice').value);
-let people=Math.max(1,Number($('people').value)||1);
+let people=Number($('people').value);
 let mult=$('return').checked?2:1;
 
-if(!(km>0&&use>0&&price>0)){
+if(![km,use,price,people].every(Number.isFinite)||!(km>0&&use>=0&&price>=0&&Number.isInteger(people)&&people>=1&&people<=100)||['cKm','cUse','cPrice','people'].some(id=>$(id).value.trim()==='')){
 $('total').textContent='— €';
-$('explain').textContent='Introduce distancia, consumo y precio.';
+$('explain').textContent='Introduce distancia, consumo, precio y entre 1 y 100 ocupantes.';
+for(const id of ['litres','personCost','per100'])$(id).textContent='—';
 return;
 }
 
@@ -649,7 +655,7 @@ created_at:new Date().toISOString()
 if(user){
 let {error}=await db.from('ac_routes').insert({...rec,user_id:user.id});
 if(error){
-alert('No se pudo guardar en la cuenta. Se guardará localmente. Comprueba que has creado la tabla ac_routes en Supabase.');
+alert('No se pudo guardar en la cuenta. Se guardará localmente. Inténtalo más tarde.');
 localSave(rec);
 }else{
 say('Ruta guardada en tu cuenta.');
@@ -675,7 +681,7 @@ async function showSaved(){
 let rows=localGet();
 
 if(user){
-let {data,error}=await db.from('ac_routes').select('*').order('created_at',{ascending:false});
+let {data,error}=await db.from('ac_routes').select('*').eq('user_id',user.id).order('created_at',{ascending:false});
 if(!error&&data)rows=data;
 }
 
@@ -790,6 +796,7 @@ window.scrollTo({top:0,behavior:'smooth'});
 /* AUTENTICACIÓN Y GARAJE */
 
 async function authRefresh(){
+if(!db){$('userLabel').textContent='Planificación sin cuenta';return;}
 let {data}=await db.auth.getSession();
 user=data.session?.user||null;
 $('userLabel').textContent=user?user.email:'Planificación sin cuenta';
@@ -830,19 +837,10 @@ authRefresh();
 return;
 }
 
-let email=prompt('Correo de tu cuenta AutoCifra:');
-if(!email)return;
-
-let password=prompt('Contraseña:');
-if(!password)return;
-
-let {error}=await db.auth.signInWithPassword({email,password});
-
-if(error)alert('No se pudo iniciar sesión: '+error.message);
-else authRefresh();
+location.href="/Garaje.html";
 };
 
-db.auth.onAuthStateChange((_e,s)=>{
+db?.auth.onAuthStateChange((_e,s)=>{
 user=s?.user||null;
 $('userLabel').textContent=user?user.email:'Planificación sin cuenta';
 if(user)loadGarage();

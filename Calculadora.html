@@ -481,7 +481,7 @@ footer a{color:#aab7c7}
 @media(max-width:760px){
   .hero{padding:45px 0 28px}
   .layout{grid-template-columns:1fr}
-  .results{position:static}
+  .results{position:relative}
   .panel{padding:20px}
   .section{margin-top:42px}
   .examples{grid-template-columns:1fr 1fr}
@@ -509,14 +509,17 @@ footer a{color:#aab7c7}
   .fields .field.full{grid-column:auto}
 }
 </style>
+<style>.ac-policy-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem .6rem;padding:1rem;max-width:100%;font:14px/1.6 system-ui,sans-serif;color:#bfcad7}.ac-policy-nav a{color:inherit;text-decoration:underline}.ac-skip{position:fixed;left:8px;top:8px;transform:translateY(-180%);z-index:10000;padding:10px;background:#fff;color:#111;font-weight:700}.ac-skip:focus{transform:none}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #58baff;outline-offset:3px}.ac-example{max-width:70rem;margin:1.25rem auto;padding:1.1rem;border:1px solid #46515e;border-radius:12px;overflow-wrap:anywhere}.ac-example h2{margin-bottom:.5rem}.ac-example p{line-height:1.6} @media(max-width:400px){.ac-policy-nav{overflow-wrap:anywhere}.ac-example{padding:.8rem} } </style>
+<style>.layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}.layout>*{min-width:0}.layout>.ac-example{grid-column:1/-1;width:100%;max-width:100%}body{overflow-wrap:anywhere}@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}}@media(max-width:350px){.metrics{grid-template-columns:minmax(0,1fr)}header{flex-wrap:wrap}}</style>
 </head>
 
 <body>
+<a class="ac-skip" href="#ac-main">Saltar al contenido</a>
 <div class="container">
 
 <header>
-  <a class="logo" href="index.html">AUTO<span>CIFRA</span></a>
-  <a class="nav" href="index.html">← Volver al inicio</a>
+  <a class="logo" href="/">AUTO<span>CIFRA</span></a>
+  <a class="nav" href="/">← Volver al inicio</a>
 </header>
 
 <section class="hero">
@@ -529,7 +532,7 @@ footer a{color:#aab7c7}
   </p>
 </section>
 
-<main class="layout">
+<main class="layout" id="ac-main">
 
   <!-- FORMULARIO -->
   <section class="panel">
@@ -661,6 +664,7 @@ footer a{color:#aab7c7}
     </div>
   </aside>
 
+<section class="ac-example"><h2>Ejemplo que puedes reproducir</h2><p>Introduce 150 km, ida y vuelta, 6,5 L/100 km, 1,60 €/L y 4 personas. La distancia resultante es 300 km, el consumo 19,5 L y el coste de combustible 31,20 €. Por persona son 7,80 €.</p><p><strong>Limitaciones:</strong> El cálculo no incorpora peajes, aparcamiento ni desgaste. Si un trayecto requiere desvíos, cambia la distancia antes de compararlo. <a href="guias.html#presupuesto-viaje">Consulta la guía de presupuesto</a>.</p></section>
 </main>
 
 <!-- EJEMPLOS -->
@@ -736,8 +740,8 @@ footer a{color:#aab7c7}
 
 <footer>
   <span>© AutoCifra · Herramientas para el mundo del motor</span>
-  <a href="index.html">Volver a AutoCifra</a>
-</footer>
+  <a href="/">Volver a AutoCifra</a>
+<nav class="ac-policy-nav" aria-label="Enlaces útiles y legales"><a href="/">Inicio</a> · <a href="/guias.html">Guías</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/cookies.html">Cookies</a> · <a href="/#configurar-cookies">Configurar cookies</a> · <a href="/#contacto">Contacto</a></nav></footer>
 
 </div>
 
@@ -816,6 +820,7 @@ function calculateTrip(event) {
   const totalDistance = distance * journeys;
   const litres = totalDistance * consumption / 100;
   const totalCost = litres * fuelPrice;
+  if (![totalDistance,litres,totalCost].every(Number.isFinite)) {showError("Los valores generan un resultado demasiado grande.");return;}
   const costPerKm = totalDistance > 0
     ? totalCost / totalDistance
     : 0;

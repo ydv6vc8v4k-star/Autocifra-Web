@@ -53,11 +53,15 @@ textarea{min-height:80px;resize:vertical}
 footer{text-align:center;color:#798392;font-size:12px;padding:30px 0}
 @media(max-width:600px){.container{padding:13px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.form-grid,.filters{grid-template-columns:1fr}.field.full{grid-column:auto}.expense{flex-direction:column}.expense .amount{font-size:20px}}
 </style>
+<style>.ac-policy-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem .6rem;padding:1rem;max-width:100%;font:14px/1.6 system-ui,sans-serif;color:#bfcad7}.ac-policy-nav a{color:inherit;text-decoration:underline}.ac-skip{position:fixed;left:8px;top:8px;transform:translateY(-180%);z-index:10000;padding:10px;background:#fff;color:#111;font-weight:700}.ac-skip:focus{transform:none}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #58baff;outline-offset:3px}.ac-example{max-width:70rem;margin:1.25rem auto;padding:1.1rem;border:1px solid #46515e;border-radius:12px;overflow-wrap:anywhere}.ac-example h2{margin-bottom:.5rem}.ac-example p{line-height:1.6} @media(max-width:400px){.ac-policy-nav{overflow-wrap:anywhere}.ac-example{padding:.8rem} } </style>
+<link rel="canonical" href="https://autocifra.es/gastos.html">
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="Área de cuenta para registrar y consultar gastos de vehículos en AutoCifra.">
 </head>
 <body>
 <div class="container">
 <header>
-  <a class="logo" href="index.html">AUTO<span>CIFRA</span><small>CONTROL DE GASTOS</small></a>
+  <a class="logo" href="/">AUTO<span>CIFRA</span><small>CONTROL DE GASTOS</small></a>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
     <span class="status" id="status">Conectando…</span>
     <button class="btn secondary" id="accountBtn">Iniciar sesión</button>
@@ -135,7 +139,7 @@ footer{text-align:center;color:#798392;font-size:12px;padding:30px 0}
   <div class="feedback" id="pageFeedback" role="status"></div>
 </section>
 
-<footer>AutoCifra · Control de gastos · Tus vehículos, tus datos.</footer>
+<footer>AutoCifra · Control de gastos · Tus vehículos, tus datos.<nav class="ac-policy-nav" aria-label="Enlaces útiles y legales"><a href="/">Inicio</a> · <a href="/guias.html">Guías</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/cookies.html">Cookies</a> · <a href="/#configurar-cookies">Configurar cookies</a> · <a href="/#contacto">Contacto</a></nav></footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

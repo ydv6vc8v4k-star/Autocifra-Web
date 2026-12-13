@@ -7,6 +7,7 @@
 <meta name="description" content="Busca guías prácticas para revisar los neumáticos, entender el consumo y calcular el coste de un coche o un viaje.">
 <link rel="canonical" href="https://autocifra.es/guias.html">
 <style>
+[hidden]{display:none!important}
 :root{color-scheme:dark;--base:#111718;--card:#1b2527;--mint:#b6f981;--text:#f6faf8;--soft:#bfceca;--line:#415052}
 *{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--text);font:1rem/1.6 system-ui,sans-serif}
 header,main,footer{max-width:65rem;margin:auto;padding:1.2rem clamp(1rem,4vw,2rem)}
@@ -17,10 +18,12 @@ p,li{color:var(--soft)}.search{display:grid;gap:.35rem;margin:1.5rem 0}.search i
 .guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.guide{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:clamp(.85rem,3vw,1.4rem);min-width:0;scroll-margin-top:1rem}.topic{color:var(--mint);font-size:.875rem;font-weight:750}.guide a{color:var(--mint)}ol{padding-left:1.3rem}li+li{margin-top:.35rem}footer{margin-top:1.2rem;border-top:1px solid var(--line)}
 @media(max-width:42rem){.guides{grid-template-columns:1fr}}
 </style>
+<style>.ac-policy-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem .6rem;padding:1rem;max-width:100%;font:14px/1.6 system-ui,sans-serif;color:#bfcad7}.ac-policy-nav a{color:inherit;text-decoration:underline}.ac-skip{position:fixed;left:8px;top:8px;transform:translateY(-180%);z-index:10000;padding:10px;background:#fff;color:#111;font-weight:700}.ac-skip:focus{transform:none}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #58baff;outline-offset:3px}.ac-example{max-width:70rem;margin:1.25rem auto;padding:1.1rem;border:1px solid #46515e;border-radius:12px;overflow-wrap:anywhere}.ac-example h2{margin-bottom:.5rem}.ac-example p{line-height:1.6} @media(max-width:400px){.ac-policy-nav{overflow-wrap:anywhere}.ac-example{padding:.8rem} } </style>
 </head>
 <body>
+<a class="ac-skip" href="#ac-main">Saltar al contenido</a>
 <header><a class="brand" href="/">AUTO<span>CIFRA</span></a><nav aria-label="Principal"><a href="coste-coche.html">Comparar coches</a><a href="noticias.html">Noticias</a></nav></header>
-<main>
+<main id="ac-main">
 <h1>Guías para conductores</h1>
 <p>Busca por lo que te ocurre o por lo que quieres calcular.</p>
 <div class="search"><label for="guide-search">Buscar una guía</label><input id="guide-search" type="search" placeholder="Ej. presión baja, diésel, peajes" aria-describedby="search-status"><div id="search-status" aria-live="polite"></div></div>
@@ -49,10 +52,12 @@ p,li{color:var(--soft)}.search{display:grid;gap:.35rem;margin:1.5rem 0}.search i
 <ol><li>Parte del precio final y estima un valor de reventa con modelos de edad y kilometraje parecidos.</li><li>Pide una cotización de seguro para cada vehículo. Añade el coste anual de mantenimiento y aparcamiento.</li><li>Prueba dos kilometrajes y dos precios de energía. Si hay financiación, suma intereses y comisiones para evitar contar dos veces el precio del coche.</li></ol>
 <p><a href="coste-coche.html">Compara los dos coches en AutoCifra</a>.</p>
 </article>
+<article class="guide" id="desvio-gasolinera" data-search="gasolinera barata desvío repostar ahorro carburante"><span class="topic">Ahorro</span><h2>Calcula si un desvío para repostar merece la pena</h2><p>El precio por litro no es lo único que importa. Multiplica los litros que vas a comprar por la diferencia entre estaciones y resta el combustible del desvío. Con 45 L y 0,05 €/L de diferencia, ahorras 2,25 €. Un recorrido adicional de 20 km a 7 L/100 km consume 1,4 L: a 1,60 €/L son 2,24 €, por lo que el ahorro prácticamente desaparece.</p><p>Comprueba el horario y la ubicación con la <a href="gasolineras.html">consulta de estaciones</a>. No uses el desvío si compromete la seguridad o el tiempo del viaje.</p></article>
+<article class="guide" id="coste-mensual" data-search="gastos coche mensual mantenimiento seguro depreciación presupuesto"><span class="topic">Presupuesto</span><h2>Convierte gastos anuales en un presupuesto mensual</h2><p>Un seguro de 480 € al año equivale a 40 € al mes. Si reservas 360 € al año para revisiones, suma 30 € mensuales. Con un consumo de combustible aproximado de 90 € al mes, ya son 160 € mensuales sin contar aparcamiento, impuestos ni depreciación.</p><p>Separa el dinero realmente pagado de la reserva para gastos futuros. Divide solo los gastos periódicos entre el número de meses que cubren y evita sumar dos veces una cuota de financiación y el precio íntegro del coche. El <a href="coste-coche.html">comparador</a> separa esos conceptos.</p></article>
 </div>
 <p id="no-guide" hidden>Por ahora no tenemos una guía para esa búsqueda. Prueba con un síntoma o una palabra más corta. También puedes <a href="mailto:Autocifra.es@autocifra.es?subject=Sugerencia%20de%20gu%C3%ADa">sugerir una guía</a>.</p>
 </main>
-<footer><a href="/">Inicio</a><a href="noticias.html">Noticias</a><a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso legal</a></footer>
+<footer><a href="/">Inicio</a><a href="noticias.html">Noticias</a><a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso legal</a><nav class="ac-policy-nav" aria-label="Enlaces útiles y legales"><a href="/">Inicio</a> · <a href="/guias.html">Guías</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/cookies.html">Cookies</a> · <a href="/#configurar-cookies">Configurar cookies</a> · <a href="/#contacto">Contacto</a></nav></footer>
 <script>
 const search = document.getElementById("guide-search");
 function normalize(text) {

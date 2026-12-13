@@ -26,10 +26,12 @@ table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:ri
 .methods{margin:1.25rem 0}.method p,.method li,footer{color:var(--soft)}footer a{margin-right:1rem}footer{border-top:1px solid var(--line)}
 @media(max-width:43rem){.comparison,.methods{grid-template-columns:1fr}}@media(max-width:26rem){.field-grid,.shared{grid-template-columns:1fr}}
 </style>
+<style>.ac-policy-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem .6rem;padding:1rem;max-width:100%;font:14px/1.6 system-ui,sans-serif;color:#bfcad7}.ac-policy-nav a{color:inherit;text-decoration:underline}.ac-skip{position:fixed;left:8px;top:8px;transform:translateY(-180%);z-index:10000;padding:10px;background:#fff;color:#111;font-weight:700}.ac-skip:focus{transform:none}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #58baff;outline-offset:3px}.ac-example{max-width:70rem;margin:1.25rem auto;padding:1.1rem;border:1px solid #46515e;border-radius:12px;overflow-wrap:anywhere}.ac-example h2{margin-bottom:.5rem}.ac-example p{line-height:1.6} @media(max-width:400px){.ac-policy-nav{overflow-wrap:anywhere}.ac-example{padding:.8rem} } </style>
 </head>
 <body>
+<a class="ac-skip" href="#ac-main">Saltar al contenido</a>
 <header><a class="logo" href="./">AUTO<span>CIFRA</span></a><a href="Calculadora.html">Calculadora de viajes</a></header>
-<main>
+<main id="ac-main">
 <h1>¿Qué coche te cuesta menos de verdad?</h1>
 <p class="intro">Compara dos vehículos durante el mismo periodo. Verás cuánto pesa la pérdida de valor, cuánto gastarías en energía y qué opción sale mejor con tu kilometraje. Los datos se calculan aquí, sin cuenta.</p>
 <form id="cost-form">
@@ -48,8 +50,9 @@ table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:ri
 <section class="method"><h2>Qué entra en la cuenta</h2><p>Al precio de compra le restamos el valor de reventa. Sumamos el seguro, el mantenimiento, los demás gastos anuales y el coste de energía de todos los kilómetros.</p><p>Puedes poner el total de intereses y comisiones en «Financiación». No pongas la suma de las cuotas, porque el precio de compra ya incluye el principal.</p><p>Estima el valor de reventa con modelos de edad y kilometraje similares. Si vas a comparar un coche que ya tienes con otro, usa su valor de venta actual como precio de partida.</p></section>
 <section class="method"><h2>Haz una prueba con tus recorridos</h2><p>Usa el consumo que observas en tus viajes habituales y el precio de gasolina o electricidad que realmente pagas. En un eléctrico, utiliza los kWh facturados si quieres incluir las pérdidas de carga.</p><p>Prueba un kilometraje bajo y otro alto. Así puedes ver cuándo el ahorro de energía compensa una compra más cara. Los precios del ejemplo son supuestos editables.</p><p><a href="Calculadora.html">Calcula el coste de un viaje concreto</a> o <a href="gasolineras.html">consulta las gasolineras</a>.</p></section>
 </div>
+<section class="ac-example"><h2>Comprueba cómo cambia la decisión con tu kilometraje</h2><p>El ejemplo de la herramienta parte de 15.000 km/año durante cinco años. Con los valores propuestos, el gasolina cuesta 24.050 € y el eléctrico 24.055 €: una diferencia de solo 5 €.</p><p><strong>Limitaciones:</strong> Vuelve a probar con 10.000 y 20.000 km/año. El resultado depende particularmente del coste de energía y del valor de venta esperado; no presupone que ningún tipo de motor sea mejor.</p></section>
 </main>
-<footer><a href="./">AutoCifra</a><a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso legal</a><a href="mailto:Autocifra.es@autocifra.es">Contacto</a></footer>
+<footer><a href="./">AutoCifra</a><a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso legal</a><a href="mailto:Autocifra.es@autocifra.es">Contacto</a><nav class="ac-policy-nav" aria-label="Enlaces útiles y legales"><a href="/">Inicio</a> · <a href="/guias.html">Guías</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/cookies.html">Cookies</a> · <a href="/#configurar-cookies">Configurar cookies</a> · <a href="/#contacto">Contacto</a></nav></footer>
 <script>
 const get = id => document.getElementById(id);
 const keys = ["buy","sell","consumption","price","insurance","service","extra","finance"];
@@ -126,7 +129,7 @@ get("example").addEventListener("click",example);
 get("download").addEventListener("click",() => {
   const cell = value => {
     let text = String(value);
-    if (/^[=+@-]/.test(text) && !/^-?\d+(,\d+)?$/.test(text)) text = "'" + text;
+    if (/^[\s\uFEFF]*[=+@-]/.test(text) && !/^-?\d+(,\d+)?$/.test(text)) text = "'" + text;
     return '"' + text.replaceAll('"','""') + '"';
   };
   const csv = exportRows.map(row => row.map(cell).join(";")).join("\r\n");

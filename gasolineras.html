@@ -57,23 +57,25 @@ footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;colo
 footer a{color:var(--accent)}
 @media(max-width:720px){.nav{align-items:flex-start;flex-direction:column}.navlinks{gap:12px}.filters{grid-template-columns:1fr}.results{grid-template-columns:1fr}main{padding:18px 14px 45px}.hero{padding:27px 20px}.price{font-size:21px}}
 </style>
+<style>.ac-policy-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem .6rem;padding:1rem;max-width:100%;font:14px/1.6 system-ui,sans-serif;color:#bfcad7}.ac-policy-nav a{color:inherit;text-decoration:underline}.ac-skip{position:fixed;left:8px;top:8px;transform:translateY(-180%);z-index:10000;padding:10px;background:#fff;color:#111;font-weight:700}.ac-skip:focus{transform:none}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #58baff;outline-offset:3px}.ac-example{max-width:70rem;margin:1.25rem auto;padding:1.1rem;border:1px solid #46515e;border-radius:12px;overflow-wrap:anywhere}.ac-example h2{margin-bottom:.5rem}.ac-example p{line-height:1.6} @media(max-width:400px){.ac-policy-nav{overflow-wrap:anywhere}.ac-example{padding:.8rem} } </style>
 </head>
 <body>
+<a class="ac-skip" href="#ac-main">Saltar al contenido</a>
 <header>
   <nav class="nav">
-    <a class="logo" href="index.html">AUTO<span>CIFRA</span></a>
+    <a class="logo" href="/">AUTO<span>CIFRA</span></a>
     <div class="navlinks">
-      <a href="index.html">Inicio</a>
+      <a href="/">Inicio</a>
       <a href="Garaje.html">Mi garaje</a>
       <a href="rutas.html">Rutas</a>
       <a href="/Calculadora.html">Calculadoras</a>
       <a href="gasolineras.html">Gasolineras</a>
-      <a href="comunidad.html">Comunidad</a>
+      <a href="Garaje.html">Mi garaje</a>
     </div>
   </nav>
 </header>
 
-<main>
+<main id="ac-main">
   <section class="hero">
     <div class="eyebrow">AutoCifra · Combustible</div>
     <h1>Reposta mejor.<br>Gasta menos.</h1>
@@ -129,13 +131,14 @@ footer a{color:var(--accent)}
   </section>
 
   <p class="notice">Fuente de datos: Ministerio para la Transición Ecológica y el Reto Demográfico. Los datos pueden tener retrasos o no incluir todas las estaciones.</p>
+<section class="ac-example"><h2>Cuándo compensa ir a otra estación</h2><p>Si necesitas repostar 40 litros, una diferencia de 0,08 €/L ahorra 3,20 €. Si implica un desvío de 12 km con consumo de 6,5 L/100 km a 1,60 €/L, el combustible del desvío cuesta aproximadamente 1,25 €.</p><p><strong>Limitaciones:</strong> Compara también tiempo, acceso, horario y precio efectivo. Verifica el precio al llegar: aquí se muestra la información oficial publicada, no una oferta garantizada.</p></section>
 </main>
 
 <footer>
   <p>AutoCifra · Información para conductores</p>
   <p><a href="https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/help" target="_blank" rel="noopener noreferrer">Consultar el servicio oficial de precios</a></p>
   <p>Los precios se muestran con fines informativos y pueden cambiar.</p>
-</footer>
+<nav class="ac-policy-nav" aria-label="Enlaces útiles y legales"><a href="/">Inicio</a> · <a href="/guias.html">Guías</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/cookies.html">Cookies</a> · <a href="/#configurar-cookies">Configurar cookies</a> · <a href="/#contacto">Contacto</a></nav></footer>
 
 <script>
 (function(){
@@ -175,7 +178,9 @@ footer a{color:var(--accent)}
 
   function cleanPrice(raw) {
     if (!raw) return null;
-    const n = Number(String(raw).replace(",", ".").replace(/[^\d.]/g, ""));
+    const normalized = String(raw).trim().replace(",", ".");
+      if (!/^\d+(\.\d+)?$/.test(normalized)) return null;
+      const n = Number(normalized);
     return Number.isFinite(n) && n > 0 ? n : null;
   }
 
@@ -198,7 +203,7 @@ footer a{color:var(--accent)}
   async function getJson(url) {
     const response = await fetch(url, {
       method: "GET",
-      headers: { "Accept": "application/json" }
+      headers: { "Accept": "application/json" }, signal: AbortSignal.timeout(15000)
     });
     if (!response.ok) throw new Error("HTTP " + response.status);
     return response.json();
@@ -233,7 +238,8 @@ footer a{color:var(--accent)}
 
   function render() {
     const selectedProvince = provinceSelect.value;
-    const query = searchInput.value.trim().toLocaleLowerCase("es");
+    const normalize = t => t.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLocaleLowerCase("es");
+    const query = normalize(searchInput.value.trim());
     const fuelKey = fuelSelect.value;
     const fuelNames = priceKeys[fuelKey] || [fuelKey];
 
@@ -246,13 +252,13 @@ footer a{color:var(--accent)}
       const searchable = [
         value(s, nameKeys), value(s, addressKeys),
         value(s, townKeys), province
-      ].join(" ").toLocaleLowerCase("es");
+      ].join(" ");
       return item.price !== null &&
         (!selectedProvince || province === selectedProvince) &&
-        (!query || searchable.includes(query));
+        (!query || normalize(searchable).includes(query));
     }).sort((a,b) => a.price - b.price);
 
-    count.textContent = filtered.length + " estaciones";
+    count.textContent = filtered.length + " estaciones" + (filtered.length > 100 ? " (se muestran las 100 más económicas)" : "");
     results.replaceChildren();
 
     if (!filtered.length) {

@@ -415,15 +415,18 @@ footer strong {color:var(--text)}
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+.cookie-banner{max-height:calc(100dvh - 24px);overflow:auto}
+.cookie-settings-panel{max-height:calc(100dvh - 24px)}
 </style>
 </head>
 
 <body>
 <header>
   <nav class="container" aria-label="Navegación principal">
-    <a class="logo" href="index.html" aria-label="AutoCifra, inicio">AUTO<span>CIFRA</span></a>
+    <a class="logo" href="/" aria-label="AutoCifra, inicio">AUTO<span>CIFRA</span></a>
     <div class="nav-links">
-      <a href="index.html">Inicio</a>
+      <a href="/">Inicio</a>
       <a href="Garaje.html">Mi garaje</a>
       <a href="rutas.html">Rutas</a>
       <a href="guias.html">Guías</a>
@@ -454,7 +457,7 @@ footer strong {color:var(--text)}
   <section class="container" aria-labelledby="lecturas">
   <div class="section-heading">
     <h2 id="lecturas">Guías y noticias del motor</h2>
-    <p class="muted">Busca una guía por síntoma o consulta las últimas noticias y sus fuentes.</p>
+    <p class="muted">Busca una guía práctica por síntoma. Las noticias enlazan a medios y fuentes externas y se distinguen de nuestras guías y cálculos propios.</p>
     <div class="actions">
       <a class="button" href="guias.html">Buscar una guía</a>
       <a class="button secondary" href="noticias.html">Ver noticias</a>
@@ -541,6 +544,7 @@ footer strong {color:var(--text)}
     </div>
   </section>
 
+  <section class="container" aria-labelledby="metodo"><div class="section-heading"><div class="eyebrow">Cómo obtener una respuesta útil</div><h2 id="metodo">Comprueba tus números antes de decidir</h2><p>Ejemplo: un viaje de 150 km de ida y otros 150 km de vuelta, con consumo de 6,5 L/100 km, utiliza 19,5 litros. A 1,60 €/L, el combustible sale por 31,20 €. Entre cuatro ocupantes son 7,80 € por persona, sin peajes ni aparcamiento.</p><p>Para comparar dos coches, utiliza el <a href="coste-coche.html">comparador de coste total</a>: modifica el kilometraje y los precios de energía y conserva los mismos años de análisis. Las estimaciones no son precios de mercado ni recomendaciones de compra.</p><p>Los precios de carburante proceden del servicio oficial español. Los mapas usan proveedores externos, y el diagnóstico de averías es una orientación que no sustituye una revisión profesional.</p><p><a href="guias.html">Consulta los pasos y ejemplos de las guías</a> · <a href="ayuda.html">Centro del Motor</a></p></div></section>
   <section class="contact-section" id="contacto">
     <div class="container">
       <div class="contact-panel">
@@ -564,7 +568,7 @@ footer strong {color:var(--text)}
 <footer>
   <div class="container">
     <div class="footer-top">
-      <a class="logo" href="index.html">AUTO<span>CIFRA</span></a>
+      <a class="logo" href="/">AUTO<span>CIFRA</span></a>
       <span>Pasión por el motor. Tecnología para el conductor.</span>
     </div>
 
@@ -599,7 +603,7 @@ footer strong {color:var(--text)}
     <a href="privacidad.html">política de privacidad</a>.
   </p>
   <div class="cookie-actions">
-    <button class="cookie-btn primary" id="accept-all-cookies" type="button">Aceptar todas</button>
+    <button class="cookie-btn" id="accept-all-cookies" type="button">Aceptar analítica</button>
     <button class="cookie-btn" id="reject-optional-cookies" type="button">Rechazar opcionales</button>
     <button class="cookie-btn" id="configure-cookies" type="button">Configurar</button>
   </div>
@@ -609,7 +613,7 @@ footer strong {color:var(--text)}
 <div class="cookie-settings" id="cookie-settings" role="dialog" aria-modal="true"
      aria-labelledby="cookie-settings-title" hidden>
   <div class="cookie-settings-panel">
-    <h2 id="cookie-settings-title">Configurar cookies</h2>
+    <h2 id="cookie-settings-title" tabindex="-1">Configurar cookies</h2>
     <p>
       Elige tus preferencias. Puedes modificarlas en cualquier momento desde
       el enlace «Configurar cookies» del pie de página.
@@ -628,7 +632,7 @@ footer strong {color:var(--text)}
         <strong>Analítica</strong>
         <small>Permiten medir las visitas y el uso de la web mediante Google Analytics.</small>
       </div>
-      <input type="checkbox" id="analytics-consent">
+      <input type="checkbox" id="analytics-consent" aria-label="Permitir cookies analíticas">
     </div>
 
     <div class="cookie-option">
@@ -636,11 +640,11 @@ footer strong {color:var(--text)}
         <strong>Publicidad</strong>
         <small>Permiten tecnologías publicitarias cuando se configure Google AdSense y su consentimiento.</small>
       </div>
-      <input type="checkbox" id="advertising-consent">
+      <input type="checkbox" id="advertising-consent" disabled>
     </div>
 
     <p style="margin-top:15px">
-      La opción de publicidad todavía no activa anuncios. La configuración de AdSense
+      La publicidad está desactivada. La configuración de AdSense
       y de la CMP certificada de Google se realizará por separado.
     </p>
 
@@ -658,6 +662,8 @@ footer strong {color:var(--text)}
 
   const CONSENT_KEY = "autocifra_cookie_preferences_v1";
   const GA_ID = "G-11EDW5K7R2";
+  window["ga-disable-" + GA_ID] = true;
+  let settingsTrigger = null;
 
   const banner = document.getElementById("cookie-banner");
   const settings = document.getElementById("cookie-settings");
@@ -678,7 +684,7 @@ footer strong {color:var(--text)}
         value.version !== 1 ||
         typeof value.necessary !== "boolean" ||
         typeof value.analytics !== "boolean" ||
-        typeof value.advertising !== "boolean"
+        typeof value.advertising !== "boolean" || !Number.isFinite(Date.parse(value.updatedAt)) || Date.now() - Date.parse(value.updatedAt) > 180 * 86400000
       ) {
         return null;
       }
@@ -700,8 +706,9 @@ footer strong {color:var(--text)}
       "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
 
     script.onload = () => {
+      if (window["ga-disable-" + GA_ID]) return;
       gtag("js", new Date());
-      gtag("config", GA_ID);
+      gtag("config", GA_ID, {allow_google_signals:false,allow_ad_personalization_signals:false,cookie_path:"/",cookie_expires:15552000,cookie_update:false});
     };
 
     script.onerror = () => {
@@ -713,6 +720,7 @@ footer strong {color:var(--text)}
 
   function updateGoogleConsent(consent) {
     const analyticsAllowed = Boolean(consent && consent.analytics);
+    window["ga-disable-" + GA_ID] = !analyticsAllowed;
 
     gtag("consent", "update", {
       analytics_storage: analyticsAllowed ? "granted" : "denied",
@@ -723,6 +731,15 @@ footer strong {color:var(--text)}
 
     if (analyticsAllowed) {
       loadAnalytics();
+    } else {
+      for (const item of document.cookie.split(";")) {
+        const name = item.split("=")[0].trim();
+        if (!/^(_ga($|_)|_gid$|_gat)/.test(name)) continue;
+        for (const path of ["/", "/Autocifra-Web/", "/Autocifra-Web"]) {
+          document.cookie = name + "=; Max-Age=0; Path=" + path;
+          document.cookie = name + "=; Max-Age=0; Path=" + path + "; Domain=" + location.hostname;
+        }
+      }
     }
   }
 
@@ -731,7 +748,7 @@ footer strong {color:var(--text)}
       version: 1,
       necessary: true,
       analytics: Boolean(analyticsAllowed),
-      advertising: Boolean(advertisingAllowed),
+      advertising: false,
       updatedAt: new Date().toISOString()
     };
 
@@ -742,30 +759,39 @@ footer strong {color:var(--text)}
       return;
     }
 
+    const focusInside = banner.contains(document.activeElement) || settings.contains(document.activeElement);
+    const wasLoaded = window.autocifraAnalyticsLoading;
     updateGoogleConsent(consent);
 
     banner.hidden = true;
     settings.hidden = true;
     document.body.classList.remove("modal-open");
+    if (focusInside) { const target = settingsTrigger && !banner.contains(settingsTrigger) ? settingsTrigger : document.getElementById("open-cookie-settings"); target.focus(); }
+    settingsTrigger = null;
+    if (!analyticsAllowed && wasLoaded) location.reload();
 
     window.dispatchEvent(new CustomEvent("autocifra:consent-updated", {
       detail: consent
     }));
   }
 
-  function openSettings() {
+  function openSettings(event) {
+    settingsTrigger = event?.currentTarget || document.getElementById("open-cookie-settings");
     const current = readConsent();
 
     analytics.checked = current ? current.analytics : false;
-    advertising.checked = current ? current.advertising : false;
+    advertising.checked = false;
 
     settings.hidden = false;
     document.body.classList.add("modal-open");
+    document.getElementById("cookie-settings-title").focus();
   }
 
   function closeSettings() {
     settings.hidden = true;
     document.body.classList.remove("modal-open");
+    if (settingsTrigger) settingsTrigger.focus();
+    settingsTrigger = null;
   }
 
   function showBannerIfNeeded() {
@@ -773,7 +799,7 @@ footer strong {color:var(--text)}
   }
 
   document.getElementById("accept-all-cookies").addEventListener("click", () => {
-    saveConsent(true, true);
+    saveConsent(true, false);
   });
 
   document.getElementById("reject-optional-cookies").addEventListener("click", () => {
@@ -798,6 +824,12 @@ footer strong {color:var(--text)}
   });
 
   document.addEventListener("keydown", (event) => {
+    if (event.key === "Tab" && !settings.hidden) {
+      const nodes=[...settings.querySelectorAll("button:not([disabled]), input:not([disabled]), a[href]")];
+      const first=nodes[0],last=nodes[nodes.length-1];
+      if (event.shiftKey && (document.activeElement===first || document.activeElement.id==="cookie-settings-title")) {event.preventDefault();last.focus();}
+      else if (!event.shiftKey && document.activeElement===last) {event.preventDefault();first.focus();}
+    }
     if (event.key === "Escape" && !settings.hidden) {
       closeSettings();
     }
@@ -805,11 +837,11 @@ footer strong {color:var(--text)}
 
   const existingConsent = readConsent();
 
-  if (existingConsent) {
-    updateGoogleConsent(existingConsent);
-  }
+  updateGoogleConsent(existingConsent);
 
   showBannerIfNeeded();
+  if(location.hash === "#configurar-cookies") openSettings();
+  window.addEventListener("hashchange",()=>{if(location.hash === "#configurar-cookies")openSettings();});
 })();
 </script>
 </body>
