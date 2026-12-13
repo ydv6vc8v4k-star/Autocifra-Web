@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090d16">
-<meta name="description" content="Calcula el combustible, los litros y el coste de tus viajes en coche o moto con la calculadora gratuita de AutoCifra.">
+<meta name="description" content="Calcula combustible, peajes, aparcamiento y coste por persona de tu viaje en coche o moto con AutoCifra.">
 <title>Calculadora de combustible y viajes | AutoCifra</title>
 
 <style>
@@ -595,6 +595,8 @@ footer a{color:#aab7c7}
           </div>
         </div>
 
+        <div class="field"><label for="tolls">Peajes del recorrido (€)</label><input id="tolls" type="number" min="0" max="1000000" step="0.01" value="0" inputmode="decimal"><span class="field-hint">Total de ida y vuelta, si corresponde.</span></div>
+        <div class="field"><label for="otherCosts">Aparcamiento y otros gastos (€)</label><input id="otherCosts" type="number" min="0" max="1000000" step="0.01" value="0" inputmode="decimal"></div>
         <div class="field full">
           <button class="calculate-btn" id="calculate" type="submit">
             CALCULAR MI VIAJE&nbsp; →
@@ -623,12 +625,14 @@ footer a{color:#aab7c7}
       </div>
 
       <div class="total-box">
-        <span class="total-label">Coste total de combustible</span>
+        <span class="total-label">Coste total del viaje</span>
         <strong class="total-value" id="totalCost">— €</strong>
         <span class="total-caption">Importe estimado del recorrido completo</span>
       </div>
 
       <div class="metrics">
+        <div class="metric"><span class="metric-label">Solo combustible</span><strong class="metric-value" id="fuelOnly">— €</strong></div>
+        <div class="metric"><span class="metric-label">Peajes y otros gastos</span><strong class="metric-value" id="extrasCost">— €</strong></div>
 
         <div class="metric">
           <div class="metric-icon">↗</div>
@@ -664,7 +668,7 @@ footer a{color:#aab7c7}
     </div>
   </aside>
 
-<section class="ac-example"><h2>Ejemplo que puedes reproducir</h2><p>Introduce 150 km, ida y vuelta, 6,5 L/100 km, 1,60 €/L y 4 personas. La distancia resultante es 300 km, el consumo 19,5 L y el coste de combustible 31,20 €. Por persona son 7,80 €.</p><p><strong>Limitaciones:</strong> El cálculo no incorpora peajes, aparcamiento ni desgaste. Si un trayecto requiere desvíos, cambia la distancia antes de compararlo. <a href="guias.html#presupuesto-viaje">Consulta la guía de presupuesto</a>.</p></section>
+<section class="ac-example"><h2>Ejemplo que puedes reproducir</h2><p>Introduce 150 km, ida y vuelta, 6,5 L/100 km, 1,60 €/L y 4 personas. La distancia resultante es 300 km, el consumo 19,5 L y el coste de combustible 31,20 €. Por persona son 7,80 €.</p><p><strong>Limitaciones:</strong> Si añades 12 € en peajes y 4 € de aparcamiento, el total sube a 47,20 € (11,80 € por persona). No incluye el desgaste salvo que lo registres como gasto adicional. Si un trayecto requiere desvíos, cambia la distancia antes de compararlo. <a href="guias.html#presupuesto-viaje">Consulta la guía de presupuesto</a>.</p></section>
 </main>
 
 <!-- EJEMPLOS -->
@@ -819,7 +823,10 @@ function calculateTrip(event) {
   // Cálculos
   const totalDistance = distance * journeys;
   const litres = totalDistance * consumption / 100;
-  const totalCost = litres * fuelPrice;
+  const fuelOnly = litres * fuelPrice;
+  const tolls=Number(el("tolls").value), otherCosts=Number(el("otherCosts").value);
+  if (![tolls,otherCosts].every(x=>Number.isFinite(x)&&x>=0&&x<=1000000)){showError("Introduce gastos adicionales no negativos y válidos.");return;}
+  const totalCost = fuelOnly + tolls + otherCosts;
   if (![totalDistance,litres,totalCost].every(Number.isFinite)) {showError("Los valores generan un resultado demasiado grande.");return;}
   const costPerKm = totalDistance > 0
     ? totalCost / totalDistance
@@ -828,6 +835,8 @@ function calculateTrip(event) {
 
   // Actualizar resultados únicamente después de pulsar calcular.
   el("totalCost").textContent = euro(totalCost);
+  el("fuelOnly").textContent=euro(fuelOnly);
+  el("extrasCost").textContent=euro(tolls+otherCosts);
   el("totalDistance").textContent = number(totalDistance) + " km";
   el("litres").textContent = number(litres) + " L";
   el("perKm").textContent = euro(costPerKm) + "/km";
@@ -841,7 +850,7 @@ function calculateTrip(event) {
   message.innerHTML =
     '<span class="message-icon">✓</span>' +
     '<span>Presupuesto calculado para ' + journeyText +
-    '. Recuerda que es una estimación y no incluye peajes ni otros gastos.</span>';
+    '. Recuerda que es una estimación y incluye los peajes y otros gastos que hayas escrito, pero no estima por sí sola el desgaste.</span>';
 
   el("resultStatus").classList.add("done");
   el("resultStatus").innerHTML =
@@ -882,7 +891,7 @@ el("tripForm").addEventListener("submit", calculateTrip);
 
 // Los campos solo marcan los resultados como pendientes.
 // No ejecutan ningún cálculo.
-["distance", "consumption", "fuelPrice", "journey", "occupants"]
+["distance", "consumption", "fuelPrice", "journey", "occupants", "tolls", "otherCosts"]
   .forEach(id => {
     el(id).addEventListener("input", markResultsOutdated);
     el(id).addEventListener("change", markResultsOutdated);

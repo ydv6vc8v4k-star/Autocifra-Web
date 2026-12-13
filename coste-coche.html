@@ -45,12 +45,13 @@ table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:ri
 <section class="result" id="result" aria-live="polite" hidden>
 <h2>Resultado de la comparación</h2><p id="verdict"></p>
 <table><thead><tr><th scope="col">Concepto</th><th scope="col" id="name-a">Coche A</th><th scope="col" id="name-b">Coche B</th></tr></thead><tbody id="metrics"></tbody></table>
+<h3>¿A partir de cuántos kilómetros cambia la opción más barata?</h3><p id="break-even" class="intro"></p><p id="break-even-detail" class="intro"></p><h3>Prueba tres escenarios de uso</h3><table><thead><tr><th scope="col">Km/año</th><th scope="col" id="sensitivity-a">Coche A</th><th scope="col" id="sensitivity-b">Coche B</th></tr></thead><tbody id="sensitivity"></tbody></table>
 </section>
 <div class="methods">
 <section class="method"><h2>Qué entra en la cuenta</h2><p>Al precio de compra le restamos el valor de reventa. Sumamos el seguro, el mantenimiento, los demás gastos anuales y el coste de energía de todos los kilómetros.</p><p>Puedes poner el total de intereses y comisiones en «Financiación». No pongas la suma de las cuotas, porque el precio de compra ya incluye el principal.</p><p>Estima el valor de reventa con modelos de edad y kilometraje similares. Si vas a comparar un coche que ya tienes con otro, usa su valor de venta actual como precio de partida.</p></section>
 <section class="method"><h2>Haz una prueba con tus recorridos</h2><p>Usa el consumo que observas en tus viajes habituales y el precio de gasolina o electricidad que realmente pagas. En un eléctrico, utiliza los kWh facturados si quieres incluir las pérdidas de carga.</p><p>Prueba un kilometraje bajo y otro alto. Así puedes ver cuándo el ahorro de energía compensa una compra más cara. Los precios del ejemplo son supuestos editables.</p><p><a href="Calculadora.html">Calcula el coste de un viaje concreto</a> o <a href="gasolineras.html">consulta las gasolineras</a>.</p></section>
 </div>
-<section class="ac-example"><h2>Comprueba cómo cambia la decisión con tu kilometraje</h2><p>El ejemplo de la herramienta parte de 15.000 km/año durante cinco años. Con los valores propuestos, el gasolina cuesta 24.050 € y el eléctrico 24.055 €: una diferencia de solo 5 €.</p><p><strong>Limitaciones:</strong> Vuelve a probar con 10.000 y 20.000 km/año. El resultado depende particularmente del coste de energía y del valor de venta esperado; no presupone que ningún tipo de motor sea mejor.</p></section>
+<section class="ac-example"><h2>Comprueba cómo cambia la decisión con tu kilometraje</h2><p>El ejemplo de la herramienta parte de 15.000 km/año durante cinco años. Con los valores propuestos, el gasolina cuesta 24.050 € y el eléctrico 24.055 €: una diferencia de solo 5 €.</p><p><strong>Limitaciones:</strong> Vuelve a probar con 10.000 y 20.000 km/año. El nuevo cálculo muestra el kilometraje en el que ambos costes se igualan y una tabla de sensibilidad. El resultado depende particularmente del coste de energía y del valor de venta esperado; no presupone que ningún tipo de motor sea mejor.</p></section>
 </main>
 <footer><a href="./">AutoCifra</a><a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso legal</a><a href="mailto:Autocifra.es@autocifra.es">Contacto</a><nav class="ac-policy-nav" aria-label="Enlaces útiles y legales"><a href="/">Inicio</a> · <a href="/guias.html">Guías</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/cookies.html">Cookies</a> · <a href="/#configurar-cookies">Configurar cookies</a> · <a href="/#contacto">Contacto</a></nav></footer>
 <script>
@@ -97,7 +98,7 @@ function calculate() {
     const recurring = (n.insurance + n.service + n.extra) * years;
     const total = value + energy + recurring + n.finance;
     return {name:panel.querySelector("[data-name]").value.trim() || "Coche " + (i ? "B" : "A"),
-      values:[value,energy,recurring,n.finance,total,total / (years * 12),total / distance],total};
+      values:[value,energy,recurring,n.finance,total,total / (years * 12),total / distance],total,fixed:value+recurring+n.finance,perKm:n.consumption*n.price/100};
   });
   const difference = Math.abs(cars[0].total - cars[1].total);
   const cheaper = cars[cars[0].total <= cars[1].total ? 0 : 1].name;
@@ -116,6 +117,12 @@ function calculate() {
     exportRows.push([label,...cars.map(car => car.values[i].toFixed(2).replace(".",","))]);
     return row;
   }));
+  const [a,b]=cars, df=a.fixed-b.fixed, dv=a.perKm-b.perKm;const threshold=-df/(dv*years);const kmFormat=new Intl.NumberFormat("es-ES",{maximumFractionDigits:0});
+  const cheaperAt=k=>{const diff=(a.fixed+a.perKm*k*years)-(b.fixed+b.perKm*k*years);return Math.abs(diff)<.005?"costes iguales":diff<0?a.name:b.name;};
+  if(Math.abs(dv)<1e-12){get("break-even").textContent="No hay un punto de equilibrio por kilometraje: los costes variables por km son iguales.";get("break-even-detail").textContent="La comparación queda determinada por los costes de compra, reventa y demás gastos.";}
+  else if(!Number.isFinite(threshold)||threshold<=0){get("break-even").textContent="No se cruzan los costes para un kilometraje positivo con estos supuestos.";get("break-even-detail").textContent="Opción más económica con los costes indicados: "+cheaperAt(1)+".";}
+  else{get("break-even").textContent="Punto de equilibrio estimado: "+kmFormat.format(threshold)+" km/año.";get("break-even-detail").textContent="Por debajo, "+cheaperAt(threshold/2)+"; por encima, "+cheaperAt(threshold*1.5)+". Es un modelo lineal que mantiene constante la reventa, el consumo y los otros gastos.";}
+  get("sensitivity-a").textContent=a.name;get("sensitivity-b").textContent=b.name;const selected=distance/years;get("sensitivity").replaceChildren(...[selected*.5,selected,selected*1.5].map(k=>{const tr=document.createElement("tr");const th=document.createElement("th");th.scope="row";th.textContent=kmFormat.format(k);tr.append(th);for(const car of cars)tr.insertCell().textContent=euros.format(car.fixed+car.perKm*k*years);return tr;}));
   get("result").hidden = false;
   get("download").disabled = false;
 }
