@@ -6,8 +6,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b0d12">
-<meta name="description" content="Compara precios de gasolina y diésel en España con AutoCifra. Busca gasolineras por provincia y encuentra sus precios oficiales.">
-<title>Gasolineras y precios | Encuentra las gasolineras mas cercanas y su precio </title>
+<meta name="description" content="Busca precios oficiales de gasolina y diésel por provincia y calcula si compensa desviarte para repostar: ahorro neto, coste del desvío y distancia límite.">
+<title>Gasolineras: precios de combustible y ahorro al repostar | AutoCifra</title>
 <style>
 :root{--bg:#0b0d12;--panel:#141821;--line:#272d39;--text:#f4f6fa;--muted:#a2aaba;--accent:#ff6b35;--green:#71e0a0}
 *{box-sizing:border-box}
@@ -70,7 +70,7 @@ footer a{color:var(--accent)}
       <a href="rutas.html">Rutas</a>
       <a href="/Calculadora.html">Calculadoras</a>
       <a href="gasolineras.html">Gasolineras</a>
-      <a href="Garaje.html">Mi garaje</a>
+      <a href="guias.html">Guías</a>
     </div>
   </nav>
 </header>
@@ -84,6 +84,7 @@ footer a{color:var(--accent)}
       <span class="pill">Precios oficiales publicados</span>
       <span class="pill">Búsqueda por provincia</span>
       <span class="pill">Acceso a mapas</span>
+      <a class="pill" href="#ahorro-desvio" style="text-decoration:underline">Calcular ahorro del desvío ↓</a>
     </div>
   </section>
 
@@ -131,7 +132,19 @@ footer a{color:var(--accent)}
   </section>
 
   <p class="notice">Fuente de datos: Ministerio para la Transición Ecológica y el Reto Demográfico. Los datos pueden tener retrasos o no incluir todas las estaciones.</p>
-<section class="ac-example"><h2>Cuándo compensa ir a otra estación</h2><p>Si necesitas repostar 40 litros, una diferencia de 0,08 €/L ahorra 3,20 €. Si implica un desvío de 12 km con consumo de 6,5 L/100 km a 1,60 €/L, el combustible del desvío cuesta aproximadamente 1,25 €.</p><p><strong>Limitaciones:</strong> Compara también tiempo, acceso, horario y precio efectivo. Verifica el precio al llegar: aquí se muestra la información oficial publicada, no una oferta garantizada.</p></section>
+<section class="ac-example" id="ahorro-desvio"><h2>Calculadora: ¿compensa desviarte para repostar?</h2>
+<p>Introduce el precio de la gasolinera que utilizarías normalmente y el de la alternativa, los litros que comprarás y los kilómetros adicionales totales, contando ida y vuelta si corresponde. El cálculo funciona incluso si no carga el buscador de estaciones.</p>
+<form id="detour-form"><div class="filters">
+<div><label for="detour-normal">Precio habitual (€/L)</label><input id="detour-normal" type="number" min="0.001" max="30" step="0.001" value="1.6" required></div>
+<div><label for="detour-alt">Precio alternativo (€/L)</label><input id="detour-alt" type="number" min="0.001" max="30" step="0.001" value="1.52" required></div>
+<div><label for="detour-litres">Litros que repostarás</label><input id="detour-litres" type="number" min="0.01" max="1000" step="0.01" value="40" required></div>
+<div><label for="detour-km">Distancia extra (km)</label><input id="detour-km" type="number" min="0" max="1000" step="0.1" value="12" required></div>
+<div><label for="detour-consume">Consumo (L/100 km)</label><input id="detour-consume" type="number" min="0.1" max="100" step="0.1" value="6.5" required></div>
+<div><label for="detour-extra">Otros gastos del desvío (€)</label><input id="detour-extra" type="number" min="0" max="10000" step="0.01" value="0" required></div>
+</div><div class="actions"><button type="submit" class="primary">Calcular ahorro neto</button><button type="reset" class="secondary">Restablecer ejemplo</button></div></form>
+<div id="detour-result" class="status" aria-live="polite" hidden><strong id="detour-verdict"></strong><p>Ahorro bruto en el repostaje: <strong id="detour-gross"></strong></p><p>Coste del desvío (combustible y otros gastos): <strong id="detour-cost"></strong></p><p>Ahorro neto: <strong id="detour-net"></strong></p><p id="detour-limit"></p></div>
+<noscript><p>Activa JavaScript para realizar el cálculo automático. Usa las fórmulas y el ejemplo manual siguiente.</p></noscript>
+<h3>Cuándo compensa ir a otra estación</h3><p>Multiplica la diferencia de precios por los litros repostados y resta el coste extra estimado: distancia × consumo × precio habitual ÷ 100, más otros gastos. Si necesitas repostar 40 litros, una diferencia de 0,08 €/L ahorra 3,20 €. Si implica un desvío de 12 km con consumo de 6,5 L/100 km a 1,60 €/L, el combustible del desvío cuesta aproximadamente 1,25 €.</p><p><strong>Limitaciones:</strong> Compara también tiempo, acceso, horario y precio efectivo. Verifica el precio al llegar: aquí se muestra la información oficial publicada, no una oferta garantizada.</p></section>
 </main>
 
 <footer>
@@ -374,6 +387,20 @@ footer a{color:var(--accent)}
   });
 
   loadStations();
+})();
+</script>
+<script>
+(function(){
+const form=document.getElementById("detour-form"),get=id=>document.getElementById(id),result=get("detour-result"),fmt=new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"}),kmfmt=new Intl.NumberFormat("es-ES",{maximumFractionDigits:1});
+const v=id=>Number(get("detour-"+id).value);
+form.addEventListener("submit",e=>{e.preventDefault();if(!form.reportValidity())return;
+const price=v("normal"),alternative=v("alt"),litres=v("litres"),distance=v("km"),use=v("consume"),extra=v("extra"),gross=(price-alternative)*litres,perKm=use*price/100,cost=distance*perKm+extra,net=gross-cost;
+const cents=Math.round(net*100);
+get("detour-gross").textContent=fmt.format(gross);get("detour-cost").textContent=fmt.format(cost);get("detour-net").textContent=fmt.format(cents/100);
+get("detour-verdict").textContent=cents>0?"El desvío ahorra dinero en esta estimación.":cents===0?"El ahorro neto redondeado es cero.":"El desvío no compensa económicamente.";
+const max=(gross-extra)/perKm;get("detour-limit").textContent=max>0?"Distancia extra aproximada de equilibrio: "+kmfmt.format(max)+" km en total. No incluye el valor del tiempo.":"No hay margen para un desvío con ahorro positivo.";
+result.hidden=false;});
+for(const event of ["input","reset","invalid"])form.addEventListener(event,()=>result.hidden=true,true);
 })();
 </script>
 </body>
