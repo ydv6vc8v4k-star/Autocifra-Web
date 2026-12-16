@@ -232,7 +232,7 @@ footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
 
   <div class="tabs" role="tablist" aria-label="Herramientas de diagnóstico">
     <button class="tab active" type="button" data-tab="diagnostico" role="tab" aria-selected="true">⌕ Diagnóstico</button>
-    <button class="tab" type="button" data-tab="obd" role="tab" aria-selected="false">▦ Códigos OBD2</button>
+    <button class="tab" type="button" data-tab="obd" id="tab-button-obd" aria-controls="tab-obd" role="tab" aria-selected="false">▦ Códigos OBD2</button>
     <button class="tab" type="button" data-tab="mantenimiento" role="tab" aria-selected="false">⚙ Mantenimiento</button>
     <button class="tab" type="button" data-tab="guias" role="tab" aria-selected="false">▤ Guías</button>
   </div>
@@ -366,13 +366,14 @@ footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
   </div>
 
   <!-- BUSCADOR OBD -->
-  <div class="tool-section" id="tab-obd" role="tabpanel">
+  <div class="tool-section" id="tab-obd" role="tabpanel" aria-labelledby="tab-button-obd" style="scroll-margin-top:9rem">
     <div class="panel">
       <div class="eyebrow">Base de códigos de avería</div>
       <h2>Buscador de códigos OBD2</h2>
       <p class="muted">Introduce un código para consultar su significado, posibles causas y comprobaciones iniciales.</p>
 
       <div class="code-search">
+        <label for="codeSearch">Código OBD2</label>
         <input id="codeSearch" type="search" maxlength="12" placeholder="Escribe un código, por ejemplo P0300">
         <button class="btn" id="searchCode" type="button">Buscar código →</button>
       </div>
@@ -593,6 +594,15 @@ function activateTab(name){
 tabs.forEach(tab=>{
   tab.addEventListener("click",()=>activateTab(tab.dataset.tab));
 });
+
+// Los enlaces desde guías abren directamente el buscador, sin cambiar la URL canónica.
+function openObdFromHash(){
+  if(location.hash !== "#tab-obd") return;
+  activateTab("obd");
+  document.getElementById("tab-obd").scrollIntoView({block:"start"});
+}
+window.addEventListener("hashchange",openObdFromHash);
+window.addEventListener("DOMContentLoaded",openObdFromHash);
 
 /* BASE DE CÓDIGOS OBD2 */
 const obdCodes = {
