@@ -1,7 +1,14 @@
 {
-  "updated": "2026-12-19T12:21:03.529596+00:00",
+  "updated": "2026-12-19T21:25:05.603856+00:00",
   "count": 48,
   "noticias": [
+    {
+      "title": "«España avanza a distintas velocidades». Dónde circulan los coches más viejos y por qué la diferencia va más allá del dinero - Motor.es",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNV1YzdTlKNGpBRkdFRUFLb2prUE5YQjdaclFRTGZVRy1wa3dFUjd1c3Fod2VuM3RtTk1pNFlrWW52N2tBTkdlWGVuOVZrNnR0MFVYdnhuYnFYWDdHSi1SUjRTNEo1RWE5U2hxQTlJVU01RkpZUWNhREczMDhkRDVEeDlNaw?oc=5",
+      "source": "Motor.es",
+      "pubDate": "2026-12-19T11:00:00+00:00",
+      "category": "Coches"
+    },
     {
       "title": "Este fabricante chino ha conseguido 70.000 clientes en España en menos de tres años y prepara cuatro nuevos coches eléctricos - Motor EL PAÍS",
       "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNaVJyTDA3bTctcXVRX3dXd2hqbTVsa2QtcGIzOHlEanlXbTAyaURfS0NFMDM0a2F4T0NLX3RFRUZLVmFxVXZkaG1uMk5BV2p4bDcwangtdmJubDFmVzBvQmRETV9OV2drVEhvMFlNQUpKZkVQUGFxQTlySUFkV3JaSVJ1Y191NC0zNTk5bGRIYUdNUFIxSjBuUjBSNFhrUzh3REdmTmtmRjdGNlJ2d2I0dGZGbHgxeGp5azNQcEt6QTVpU3Y3QVJLYVNfS2tjMXVSRUFxQXg0dGZCcG9KMldtX3Y1NGRWNDdCelFid255MUQ0aTFI0gH6AUFVX3lxTE52bmROblVaVmd6YkRjNVkzSzBMZnUxeWw3MGZqQ19rYkQ2MGNJZllqa1gyOUI5ekVvbjFBWjNRRmlEVURHYlplYnZCRzdia2FmaWlnMWpTdjN0ckNVZjIyN18zT2lyd0IyT2czVVh0QlppRktWMUhQVVQ1eXBzMDNTVXVoTVp6VTY1R052ZlF2R3BMcTBTc1VEd21MdW1tZXNoWm5Udm5ZWkJpU2lyVGlzdVRRc2VHeHc2d0VLUXFmbzJ4M0RYd2VEWkpPS2JCZFh5MHNwa0s4X2FQTXJFaHY0ZExFZmZ6OG5QRkN3YkdVanBpUW5tRDBzcVE?oc=5",
@@ -77,13 +84,6 @@
       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOSHNsWGRpZTgzRl9lZnEyQnY2WnNuckMyZ1E2MFhYcGpOQnZFSWJGMWptZExMblFCNmVxRHVFRURIU0FXZ0NuQzhQN3dtRUhCaVNtNW10TXNxWFZDUEdwaHFjeWpCWFJwTktoNmdhOTlZYTJlUHFlc3gwWVJYWW5EWGQ2ZUp0WUtKbHVldFlnRnRhSHhvX1BlV2x0a0tadlRqc3FVcjZQRzlVSU9ob1duN9IBtgFBVV95cUxNaDRwWlNUaUhsUTlzOVh2VHFrMHlzY3h5a3NNVmFmUVdtZGlob0d6N0ZlMWdXdTVDcVA5M1ZqR25JbU96WHpfQlpwR3JZNTZFcXVSYUNiaUpDR29NLVZnOEtuWDcyMGVVOE1vZVdtZjJhSXBZODU5ajJNV0J2Rmw0aTg2c1FmLVUwWXZyek85THhCSEZMUDlSQnphMEI2T0c4UG5GamZXNnhuZXYyRVBNQWtFSmtQdw?oc=5",
       "source": "El Debate",
       "pubDate": "2026-12-09T08:00:00+00:00",
-      "category": "Coches"
-    },
-    {
-      "title": "La lista de los 10 híbridos más vendidos en España deja un dato demoledor para la industria europea - Car and Driver",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOdkRNbndIRUpVdEVrM3cyazUwbXI2YTIxZTEycEZXNHdoYXFwNDFEa3ZETHNqOW9CaERCakhhcjFtTjgtNUQzcGJPMEFYSXk3NXVyWVhSVXRNeW5jM0ozMGM1SGhkOGxpdWE0S0NzQnNwN0dyaVk4SUNkSUZhNnRNbF9tcFRVSHd0X3paN3FkWmlIODdOU2x1XzFCUkM3UXVxY2c?oc=5",
-      "source": "Car and Driver",
-      "pubDate": "2026-12-06T08:00:00+00:00",
       "category": "Coches"
     },
     {
@@ -171,88 +171,95 @@
       "category": "Motos"
     },
     {
-      "title": "El único consejo de Verstappen para su nuevo ingeniero de carrera en Red Bull F1 - Motorsport.com España",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPZHZOc2FOOUtqaXpFWEw4eUxaTkZVempWTVV6UzNNQzlybGdqUlBEcmNsT19MNXpOUTRlWG1GcnYwTWFPWVRaSlJxdEFzLXlUbk1zaGZZQThsOHluX0RMUHp2Zmx5anp6ckJWYlVEVlpudTBKVlo0aE8yRFk4dHFvdkRtenZReEpZQi1McXRxem81d3A4WnM1WDF0QnBreUlOWEVN?oc=5",
+      "title": "La revolucionaria idea para sumar a una 12ª escudería a la Fórmula 1 con un singular método para elegir a los pilotos: “El perdedor tiene que dejar su asiento” - Infobae",
+      "link": "https://news.google.com/rss/articles/CBMipwJBVV95cUxOamZqeXJPRElZWjhkeDBGWjlqVjcxYmFBTUJFcDllMUpjUnFJSGc1Z3pHT09XajhaSWprYXNlaTE5a0N5SllZMzRDbFJ4Ni1DNk9BZEtieGU3Yjg3c3Q5TnRFd2F3TU92LUJVY09iUVgxZG83TVJNMG1rb2UwRFZqQjg1MF96bUhVelNSSjh2c1p5alUxTnFhSklZNmQ4S0FJS2MxNUNwcEVMWFNJaWZoQ2o2U3JFaEVqTDJ1SXN2TWhtbXpwbFczTm84Y1VrcXUtZXRaQk5JVmFhLWd3bkpSSDZBMzRaTEZRQ2kxTFd2V1Y0OXpNS2Y2NkE2Q25VWjlNM1d4WTlZWTcwanZZOEFpS3liU1VQZWYzMHZYOG5DWFBMRUk3Q2dF0gHCAkFVX3lxTE9VQ3dieU96M2g2dm9qcXdUMHh5d24xcDZuOFYwWEpwTHBvcTZLSHdCN1ZwQWlVNXRiS05BdVpVTXFyQ29uWEdDTnpIaTZ5b2pGR2NibHNRNlFhZkdmQUdYY0g2eEtLNHN2SmJ2VTZPZnRwUzlpUko3enBPa1lvdXE5bEM2Qk82ZEZ2YVJjYlRQSzliRXFXWmVjcTl6TkY5dnluRWxwRjlRWDk5UWRpVV9QM0UzWGpoV1Q3SEpuVERtWEtPZzZjcFBfR1cxXzI4WXF4ek5FMFl6QmNlSFllTzdKSnhXUHo4RkFBQWVvd2JzUGxJYWhOOHNWUHI5N0xubHkzVDVtN0RwSDhMdTdXYTN2SW1kWGFOSG1KNEg2WVdsVEtSZmZBZ0xwdEp3Ykdpc0NQN1RzUnNYNk1lYV9oOVE1U3c?oc=5",
+      "source": "Infobae",
+      "pubDate": "2026-12-19T19:11:00+00:00",
+      "category": "Competición"
+    },
+    {
+      "title": "Bosco Arias, el sueño español de McLaren - La Razón",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPM19kbU5kMGdkZjNfd0VyRGxFOGRIaWxsMFFiSGRXZk9PYk5Wb2gzTUEyd0cxMlVsNlpZMWE0c3pLZ1BnRjlhVEJveHJDWmZDa2tYNGNuLUFRUWk5c2tMV01RNnFPM1BBZWxXckJSV3gyekxpVlpjR2dnd25oVjZ0b2JKbGhBcVlvVjJHSlhweHZRc1lteFNXeG1kTGQ1YVRUUzRLYkYxeU5fTVRwVjUybkUtWdIBxwFBVV95cUxPNUs2UW1tZUtiaTVKSFY2WE54OEZRYmFnYkhmUmxFdnk4RlVJN0FEeWJOeGYyU0lvd3NfdXAtdUFUQ1pRMVdSZkhmYk9sa0RvYU5LeUt5aUVTQml2OEYzUzVJeEhnSEI2aVlrZ0VXcms5bGw5X2hoS1JMd192Zld2TmtxQkJKbFNaQm5EOWczNUNMYnRIMk9SX191b0RKWF9iSmVfbHh0MXNQcTF0RURuSktreHdCVjNfSUsxbXZjN0hhTGVEbDVn?oc=5",
+      "source": "La Razón",
+      "pubDate": "2026-12-19T18:35:13+00:00",
+      "category": "Competición"
+    },
+    {
+      "title": "Cifras de espectadores de la F1 2026 en los circuitos: las nuevas reglas no espantan - Motorsport.com España",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOSnZqWjBFaVAyNFpxYnJWanZobV9mUmNRMzFZazBaLVFmd2FDRFJ4cGlQMHJ2N3Z6U181UnFTN2lRUUZxN3hEVW9qcWZwOWxkU2Voa0FfOHRfRWVGOU1xYUd4clpMZUFuWmhaTzRta2xFYnFKVUVkZ2t4Z0pJZ2paajlKdVZ5Z2VIMGI3OE5remk?oc=5",
       "source": "Motorsport.com España",
-      "pubDate": "2026-12-19T12:05:38+00:00",
+      "pubDate": "2026-12-19T18:22:16+00:00",
       "category": "Competición"
     },
     {
-      "title": "Hyundai Project N GT: El arma de Hyundai Motorsport para enganchar a para pilotos jóvenes a los GT - Car and Driver",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxONVV5dVdQajRmNm1Ob1hVX1loWHRHTWtHQmhGNFpBa2dFcndOaDBhcTJLb2tqRUJsR3NpeGhnMGhjbEtKOTAyVVhGRDMzUHlhdHc5NjU1bG9nYVF4Mk5LajE5dnliTnhPZmZKNXVCWDc5dDZLa3ljdlZ2Uk4xRy1MYmRGdjdfQjNnYWV6Z2RR?oc=5",
+      "title": "Fue la piloto más joven de la Fórmula 1 Academy, pero decidió abandonar el automovilismo a los 16 años para estudiar astronomía - Infobae",
+      "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxPR2tyZm5PT1dyUTYwNkVpRnFIdG4xV2pweFIwUHVfNFMzal9yUUlXTWVvdlg1R2FzQWJYa3BPV1ozb0RmTWJxeVpTUDdpVVNRZjVmTHl5R2EzazNXTGhTdGFpQ2VldWtnMm9MdEpNMGR1T3VoRFhZeUo5em55dDlRbi1seVdCR294OFJaRVdqRHpxT0drOVppbmxmdnZLSENIQWNIQnp3QjhrNzZMTGtZdGx4dUkxM2FRS0dKRnRnVXIta2R5QUVlRHM5ZzhhME12SHZra2pfcXZQOW11Zm96bmFtZ05QSEJZN1UwRUNTVzMtMWdRM1pyVGdsdEJrNGFk?oc=5",
+      "source": "Infobae",
+      "pubDate": "2026-12-19T18:21:00+00:00",
+      "category": "Competición"
+    },
+    {
+      "title": "Se ha inaugurado la nueva fábrica de motores Cadillac para Fórmula 1. - AutoHebdo",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNNUhGQnFlNU9SWkl5azBUcGNpazVTNENTNDVCaXlsOXZBLWNuUDAxNTlZckVKekxxejNwa2lxcXZ0ZUVjWkdoSXp3LXh6bmhVaWg4UURyUG5wTXdYbVVCYUloeWRseXRPQUM5d1I4aWNORGp1QTJlUHc2eTNyVXVTVnlKZG5Tamp5b2FJSU8yRjYxNEZwaDE2NGtTeVVNRVNORTdxTGtFMWxlWWRKa0xXTXFaWmJqRDFRTU5MMg?oc=5",
+      "source": "AutoHebdo",
+      "pubDate": "2026-12-19T18:17:05+00:00",
+      "category": "Competición"
+    },
+    {
+      "title": "El truco de Aston Martin, al descubierto: Así usa Adrian Newey la IA para favorecer a Fernando Alonso en F1 - Car and Driver",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOdGRVS1JjNHhjUExuTC15OXRFOU9PNTI0UnhoNU45NWpRTTZ5WHBhRmt2LW1JMmI1bWdGSkVvOVNEalA0VXBTUWpmOVhJa3FmV0x2VlgwcE9iN2hMSWtJNkxPMU9PZHBlVnNMaDZhTHc0YTB5NDAtMjZ1YTNiVWJiTFpRbE1sN1NoRDNoUlpyZDh1YlJrelBiYUI4b2FncE9OV0FQWlV6QVhxS1J6OTZLVXJBMnFRMFQwQjRTZmhPc1d2MllQWmZJ?oc=5",
       "source": "Car and Driver",
-      "pubDate": "2026-12-19T11:34:01+00:00",
+      "pubDate": "2026-12-19T18:07:47+00:00",
       "category": "Competición"
     },
     {
-      "title": "Medvedev busca una salida al calendario saturado y pone a la Fórmula 1 como ejemplo para la ATP - Eurosport",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOOGIzNDhycVplSl9TTnM1WDVqaWVkNkJLYjBPUENYdDJSSUxDTDdtUGxGMWxXS3FpSjBRMU0xcjRKLVpCMHU0bmdPUnFNSFBLR2hkUXhEZm9mLWVPZm5JNm05cXJCTWVHRE81aUtNdUVjMktJZ2t5X3lQUXQzaUJFOFBvSGN2anQ0VzdBRDhvZ3k2elpuVXMtYlQ1X1Z0WjJzMmgteUM3VVlSS19JYmJ0SE5uWkZjYVBDWV8ySTc1M0g?oc=5",
-      "source": "Eurosport",
-      "pubDate": "2026-12-19T11:06:00+00:00",
-      "category": "Competición"
-    },
-    {
-      "title": "Formula 1 welcomes Allwyn as new Official Partner - Formula 1",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPa0F6bm9qRjNXdTE0Y3N1RVJ4NkdsUHpTS3pKNHlpRDdDaEFSN0s2TE8wcHVYY2laVFh4dzM1ZHFoNC1KQXc3YVJYeUhXX1JyN0ppWk5nWE5ucWhDX1oyQU5Ca1F6TDhjZEROSGFGbTQtSXV3U1FacE13bEFoT2tSdjU0TEpRR2JMZWQ5NHYycWpTYW9HbVdWdjFXLS1zUHA1V2UtOERNZFRxTlJEX3hPaUp0X0FpMzFsZlE?oc=5",
-      "source": "Formula 1",
-      "pubDate": "2026-12-19T10:25:26+00:00",
-      "category": "Competición"
-    },
-    {
-      "title": "Gunther Steiner propone que George Russell salga de Mercedes F1 para poner rumbo a Aston Martin - Car and Driver",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOeXUzNEsweUJLczNGNkFxemlwdHhmcERMU282YlI0X25NMlVNUXBYNWRyOFZmT25yTWFVaVMwSjVlV1pweFQzS0VrUTFPZlZGS1hWQjVDMnZuTnhzQW5LejBlSm1zbVFHRXVKTzF5TlNCMmpoNldTeWUwZjlPaE9ONzVmcU5xQQ?oc=5",
-      "source": "Car and Driver",
-      "pubDate": "2026-12-19T10:02:54+00:00",
-      "category": "Competición"
-    },
-    {
-      "title": "Parón invernal de la F1: qué pueden hacer los equipos y qué está prohibido - Motorsport.com España",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWlAxa3lobHFWcWRFXzlEV0x1QUhyVWkwNF9pMGRXckNrdy1EN1AyV0hsb2YwX20zUGpjVVZRSDR4MERlYnNIRS1JSHlzZG10LUd1SWpfWXJUaWNxcEMtNm9nZTdUcE9YQURCLUlaTmFrQmRGdDFnanU2akdXNDdpMFJWNm5TelB3S1ExUGJFUm4?oc=5",
+      "title": "El CEO de Ferrari bromea: \"No entiendo que en la F1 no haya tiempo para la exclusividad técnica\" - Motorsport.com España",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNbWtpZDZrSElJaVJ6WlpxY2hEdmt6WUF3TDM3WXlDbVlvWW1XSXRpZUUyN2xEMnNkSEZEQTF3cW00dnFmaE83VU9FWnIxbXRtci1KdjVNSF9QaXJJVzZKYjJuNHl5UmlRaVdubkJTMjQ0LWE1VzFaS0ZMaHJ5OHdQQ0VGa1pBcU9kNkdvbkNNUElVa2E4MFZ2V2o4cWo?oc=5",
       "source": "Motorsport.com España",
-      "pubDate": "2026-12-19T09:13:45+00:00",
+      "pubDate": "2026-12-19T17:58:06+00:00",
       "category": "Competición"
     },
     {
-      "title": "Ducati y su regalo de Reyes Magos para Marc Márquez: Una Panigale V4 R dorada de 220 CV y solo 93 unidades - Car and Driver",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPaGlnR2x0OHBUQzI2emh2TEFTa1haNUc0bTUtMzBLcE9yek80eXVzVXJ3WU5rU0t5RzZLc1h3VlotRGJUUnBXWFhmc1pIeEFmY19CNnF0bkNMVHAzUUlycmhOUXM5Vld5MnN4aHhENUYxSDMxUkxuMUtQSmNOR0hpSWRJMWtwUjdyYkNING5Kc1NKeUQ5b1NpT1BoLVJxSGFwa3cwX3lFTmNsZHhsYzNPMzI1UzBZY1hTRXlMeG9KR0hYQUV0ZUJ2Uw?oc=5",
-      "source": "Car and Driver",
-      "pubDate": "2026-12-19T09:07:51+00:00",
-      "category": "Competición"
-    },
-    {
-      "title": "Franco Colapinto, el gigante digital de la Fórmula 1: por qué genera siete veces más interacciones que Verstappen y es un imán para las marcas - Clarín",
-      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOZXpwMV93WGs2VmwwVFphTEpuMjJKS2QyN3JJeXZ4RzRsd1VVeEhpZk9jNUtoeWhTbmZNdFFMOUhILWlWUzZzMGJYekVpdGtuMHhjUDAwUnBsenYyaUhreW9uSk90ZzRncTJ0Qm80RXF4NmJPcXZXeE8wSVB4UTlZUXc0MUZDWEdqVkdqWlFKZ3owWElWNEZIOVluYzdubEZ5M2VCM1BjNmxOMEFLYW5HcDJNSmVraVNheDlTemhzM1VKb3RxYTRQS0ZRYXZYU240T0VOZG1RLTFDQQ?oc=5",
-      "source": "Clarín",
-      "pubDate": "2026-12-19T09:01:54+00:00",
-      "category": "Competición"
-    },
-    {
-      "title": "“Esto no es la Fórmula 1 de verdad″ - Diario AS",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNT1ZpYlAwNlRlbFctVm9XbzdRMFQ3Y1EyeVk3NUVmWFFLTjFiSjI0U1AzUGR6Q0hoYUtjN1FlVTBZUmoxWlpKWXBRVlNfVy1kbjVFSFBORTdqYjlQdHpZZWl6MXMyYVRXQnNEZ0pqWDVmRTRrVE9NZjhRRlJxLTAyZdIBlAFBVV95cUxQYTkwRGJIMFlYMGRCSDUzY2lkMENELTNOS2xvcHR0RHVGS0xOVzNGX1oxcjB1Mm10Z2E5RmNhWkZRd0c0dTM4Zy1HWFN3TkMzaUtYTHdlTjI2R1Y2bnV6ejZBYjVnREVCT2Z5OVFRU2MtTnNPMXZlTzRBSmVrZWE4QUoxS1VZWl9jeERQbkVOdzc1Q1Zh?oc=5",
-      "source": "Diario AS",
-      "pubDate": "2026-12-19T08:57:19+00:00",
-      "category": "Competición"
-    },
-    {
-      "title": "Cadillac inaugura una fábrica para crear sus motores V8 de cara a la F1 2030 - Motorsport.com España",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOY3RPRWxGVjFLeHJrMmtWS0w3NWwxY3pscGN1YmRSSU44Zm1GSVNUS2NpNldtQncyU3BIYTBmN2VpVFoyZ252dnZxVTlMU1VlcW05M0tEcUZxMjVDcFNxMlBPeVRjMHYtVy1SckdnNWtoelN4a3VpSk5RcGw5R0RuM3k5RkNQSDBDWW9BZ0xB?oc=5",
+      "title": "Alonso responde a quienes piden que deje paso a los jóvenes en la F1 - Motorsport.com España",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNZGN5MkItME0xMnduSUhwZ2hrV3hBSlN2c2xhMWhjSGhOQkhfdnNNdGZQS28wMGJ0X3M1aWxWU1ZOOXRxZ2Zvc1ZSX0hvSFU0eTBuVWFia0pNbFZTLVdCOHpGWGt6dFM0T1EteXZ6Y0xkQUlGTkRIa19NRlJweUYwNTBDZV95bkhhUWVJ?oc=5",
       "source": "Motorsport.com España",
-      "pubDate": "2026-12-19T08:46:30+00:00",
+      "pubDate": "2026-12-19T17:40:08+00:00",
       "category": "Competición"
     },
     {
-      "title": "Ferrari está teniendo un inverno duro; su jefe de ingeniería dimite tras la salida de Fred Vasseur - Car and Driver",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxORlNIbVZIQnBFYUhVaHVlUGRjUk1ub3JmbEtoVlJQWk9NcnRWTVJmb2ZTU2h0RTdacnJvSkRTY0ZHOEUtWV9RdWZOWnhlQlp2X1VFVTg0cmN2cW90eHdsTC0xX1p0cjF4VnQ5UWhFQXVSZHF3bWlYRWtaalVaV2FGWUpUdkgzcjlIY0pz?oc=5",
-      "source": "Car and Driver",
-      "pubDate": "2026-12-19T08:02:47+00:00",
+      "title": "La inesperada trama detrás del caso que envió a prisión a una ex figura de Fórmula 1: la estafa con autos de lujo a Hülkenberg y Zverev - Infobae",
+      "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOeTN3eTJDSGFCMWhJRWxIV2RkUk00UVBkREJQaS1UR2EtZENHSGZ0NHNqMHZFcE5BVEZwSzgxZ05BSG50R1ZEOVJ1cGZCYUEtUElhUjNYZE5VMExWWmVUYWRmcmx1MjFJUUoweldyN1l2al9JNTZIZGplNzhDNnFFNDhfS3lEbmZSR0tUak56a0Z4STdaX2liOEtxS2pYeGZNblpuLWlieDJrclNVQXZQeC1UN0daYjExbWFuWkYwNVdVRnRIZUcxbk9FNjByajRsSmlJY0x3TzR3Ukp5VzVLbzFpRTB0UUs0ZnVHek9NRk1BUEZzYnJxUWlSTFNsZFnSAZoCQVVfeXFMTTZnZHE4ejVRVE84LTMtYVdlcG9zdUJmUWVHNTdPemFfQzBicWdnNDZYdlZBOEZmdFVlZUNVcW5wTjZhWDFqM2lRSmVVQnpGU25KMkVyZENpRjhQbDlqRktNUTB6UHg1dUREUHJiZmNMTFVreGQyVnNXSFNLYWxYQmR2THFBWGdVekdoc1FLRFhMUUstTGxjd29XbkFsSlZfa004VWp3bU9nZEQ1anREcThyVEZwSFdUTnV2a2lmalR5ejJ1VExGSk9uUU1SUDQ3aC0tTm9RcUpwYm14cDRETDBSRHVxREJpS1FUNFp0SUtDQXlQcFVWSFhxYWU3d1Q3c1VERklBRWtqZDliMTFNZ2tXSGtPck9sbFBB?oc=5",
+      "source": "Infobae",
+      "pubDate": "2026-12-19T17:07:00+00:00",
       "category": "Competición"
     },
     {
-      "title": "El exótico Toyota GR Yaris de motor central reaparece con una nueva carrocería coupé ¿Eres tú, MR2? - Car and Driver",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPdmlPcldOUHFKZUJTUUIyYnUtemlrRGhWV0FnQVhWTkdteHYyTUstVnBYMUdZVVVjYTdydWZHV3M0VXZkM291a3V4VGdLSXNodVM2WXpXOENDWnVHdTFCNE1tc1BtVG41bDRDdjNfazYydjl4VmwycWdnb1UtbXRtRlA0c0xzWTNwX1kzT19fSEU5Skh0b0E?oc=5",
-      "source": "Car and Driver",
-      "pubDate": "2026-12-19T06:37:54+00:00",
+      "title": "Las facturas de los accidentes en la F1 2026: ¿quién ha generado más gasto a sus equipos? - Motorsport.com España",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNOFN4NXdVck5WbkdrWlZ5X0lnVVFjVnA4cW9KN0Fmd2xESy1pMXpGeEZwdnJqaGxSMThwZG1Vakl5bnRraEFENzJQOEExUXVrTVpJcmo5czJSRnUyMTVyNzdkRERIWkFNZnBMZHJndjVFQlFmb3Byamx2Vk1Eb1JOUUt5R2Q5QUNrZ1BsekRMb203Z0ZBYzNiX05OU1J0UkVJ?oc=5",
+      "source": "Motorsport.com España",
+      "pubDate": "2026-12-19T16:57:44+00:00",
       "category": "Competición"
+    },
+    {
+      "title": "Antonelli y la emoción de Imola en su día especial: \"Se me saltó una lágrima\" - Motorsport.com España",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQb2hmR2M3ZmxDcFBlTXpKSUtQSGUxdEQxRzQ3cnByZ2Naci1TM3RLOWplR1Y2Mzk4cXJscTdFSHlnSVhSWUZ4UHZiVDdfTzdlUDRJU3JJTEgxNzdzQkJ5SVVDaDR0NXlSSVRVTjR3Q3NjUV8zV25QNlE4QUNGdDg5SUZjRjFaanIyOXlwOA?oc=5",
+      "source": "Motorsport.com España",
+      "pubDate": "2026-12-19T16:21:56+00:00",
+      "category": "Competición"
+    },
+    {
+      "title": "El interesante desafío de Ferrari entre la lógica empresarial y la deportiva - Motorsport.com España",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQemJxRS1qX0V4c1FGcjN2LVVEVUJtN2VMV000bjc3NWN1TWM1bjdxY1dQbk84eC1ka0diUnVCU3pPeERNejVZMXhiX3kwakxqVm1LaTIwMkM5VTNiOTFIZ0NOVzNVQXFJWjd0VWVkc1JsRkN6TTB3dnpCYVpPSFZ4WjJ2dDF0QVd3dzB6WVNSWDNSZw?oc=5",
+      "source": "Motorsport.com España",
+      "pubDate": "2026-12-19T15:42:38+00:00",
+      "category": "Competición"
+    },
+    {
+      "title": "Tecnología V2L: así funciona el sistema que convierte un coche eléctrico en una ‘power-bank’ con ruedas - Motor EL PAÍS",
+      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOQWxuODNZZDI3TXhvZDltMUpGaHd4QkJKOWV2V1d6aXNYLWFQWkluTlBTZkVLTnFGalJqYmVJOXNFeE94eWNxRnp4bXdwUDdnWWZEaU5MdFVBeVVITF9EWUNtUHZseGszZGFGV3ZwQWFYUUVIRU1ob0tVNHoyV0JJdWNzd0RoazBCd1hzSXhlZmNuOHZITmQ4OFFtR0RhN1M3MmF0ZUZfcG1LbHZNX2tpY3VpUzJwaVFYeGtadUVLaTdHVmRIZHUwdGRralNGTmpQb1Rv0gHYAUFVX3lxTE5WSjRRc2FHUjJJaVdoUHEwME9SakNSQl8tZFZBVFQwYnRHVU16em4tNWdmZ1o2NE5pQmpjbFQzNS1CemhQQS1pcnVlSmU2a2xCZHg0OXZaenhjOE1FdXF0cVZCSjNIbmh5QWxfbnAySTJNVEdIM0ZCMHl3U21MXy1GbkFFQVR2czdOTE1yQm9WZ2xEVWNvTzdnZFVsbXY2MFd4NEF6Y01NRGg0TWFGS01GdWttMDZPaXZmYUdYeTdINWN5dm1HN1ZzTk5DZVZ0dFotMno5RDlsaA?oc=5",
+      "source": "Motor EL PAÍS",
+      "pubDate": "2026-12-19T17:02:13+00:00",
+      "category": "Tecnología"
     },
     {
       "title": "Alemania amplía los beneficios para coches eléctricos hasta 2035 - KarloBag.eu",
@@ -297,24 +304,10 @@
       "category": "Tecnología"
     },
     {
-      "title": "Peugeot E-T16: deportivo eléctrico de 816 CV y sus claves - KarloBag.eu",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNSkpQcExrSHVLWm5KdzBsRHE2VWxMUDlZX1ZyaWxILWtpWXNRelBRRUxsU3JMMHV5LXNqSVVENEtSb2ZVNVNMRGJBQWExeUZVblN5S09tMmZIN3dYYTVyNkZxTHRuOXZ0T3NFNHlKSGVmdUMtNTR5em1iUFMtRVFEeGZvYi14QklkYkxnbEpuTFd1WFAyU3c5dHNrdzZuZTZ6U3VzTVRRaE03X1RfT0R0VXV1OG1DSVhoNVZBNA?oc=5",
-      "source": "KarloBag.eu",
-      "pubDate": "2026-12-17T20:13:00+00:00",
-      "category": "Tecnología"
-    },
-    {
       "title": "HORSE encuentra la forma de convertir coches eléctricos en híbridos con un motor de gasolina de 2.0 litros - Motor.es",
       "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOZVpvMlVKSHl1S2xpSkU1NUJBSUFCa0U1X19sNWo2NTdNNVlNdnduY05ha3NnYkRKRFR3a0NVVTRhMks1ZV9LejZMVjdrdlFSYVhXYXUyMk5TaWNPMFd5OWdBWGJIVEl5V3Fldkp5WGFXbUU1aGpzdEtkZGd5ZFFxbEtDV3I1eGRuOFh3SWk0QmlIdnJRTVF2eDhR?oc=5",
       "source": "Motor.es",
       "pubDate": "2026-12-17T14:00:00+00:00",
-      "category": "Tecnología"
-    },
-    {
-      "title": "Horse F20: sistema híbrido para plataformas eléctricas - KarloBag.eu",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQLURjdko2QjZxZk51UVNyVXpiNk84Q3A5RFpZUENUVHIzM2pTR0FqWUREVU1LTC1WcjFzOWJNRThwWHQ0TXJ0RnNVblNGNGZhWG5zQmRBclpXWDljaTdDSmJIV2pJekJsZ0x5RF9Nc0s3SzNlX3Jpai0zakdaTXY2cldTMzAxV2E2ZHRYTG4yTWlMdXhmdnBjM2VmS0NIcDNSZldaUTRFVTZwNDhRek9FTF9sVERBVGtsV3BEYw?oc=5",
-      "source": "KarloBag.eu",
-      "pubDate": "2026-12-17T11:21:28+00:00",
       "category": "Tecnología"
     },
     {
@@ -336,6 +329,13 @@
       "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPSWplTjIwaktJT19pZ1Q4WkNsSUZZUTdNZFluWHk5RVZTWllyQmhic0k5TFpzdzZnMjZyd3JMS0swa0t1YnBsV1UzM0JYVUJtUHVEUF9NZlRxVnJqUDlfRlo1cFRxODVZclpnT0RyNGhfWEZnYUJ6OG1ocHMxQzNRZHkwX0VlNUF3MGE3WDJRR2c0djJ3TVZXOXgxM2FydURyNFNiS1FHSWtUcFlXTFY5STBJSEo3bGhmQWtCcHQ5c0Nkb0xtZXZtemMwdURjQ2hORm1rWUtDbktscHBFU3dfc2w5aHdYUjE1RXJ5RWV30gGIAkFVX3lxTFBLSzF1cDYyc2JySHJaMnl6bFJCdGF6UGJETXdEcjF0T2RlLTk0ZGdOZWV0OU43bGhhckdZMV9sbmMtclp6blcySUN6OXA0OG5IbWlDY29LUkdteW5kMEU3YndqNHltUk9uNjZSTW0tWnpDZnppY1ItTGVOWW5vWTdtX3pLVlpOTHJsa3dFVHNiWkgwR042Q04zb3UtN0FGUDJRZGs4V2xDcXZjRVh2dzhFdXE3RjJycDl5VHFveEJBMVVnVlIwTG9pMFRaN0g2RXQ2TXpKMmNOc3VJVHlfQmlHVkxTLTcyRmZiUEZCSGNkMFd2aTRscVowVzJRcDBsVUFzblZVc01EVA?oc=5",
       "source": "Infobae",
       "pubDate": "2026-12-10T08:00:00+00:00",
+      "category": "Tecnología"
+    },
+    {
+      "title": "Feijóo abre la puerta a un plan Renove con ayudas directas a todas las tecnologías y el sector insiste en la importancia de la electrificación - Motor EL PAÍS",
+      "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxPOUlFUDZ5QWtRajMwZURrTll4U3dHWWxEdjFvVEc5YXpob1dhY0FoWVdTMGRES1AyX3NYbERoWkZUc1hZNmRLYnVRRnMtUHdZOXdnenZhV0IxalM3NlpudjNWRFZwVE1hNnRQUWlpVjNBM2xEN3VOZTRheHBlZTJJaXRIZk1zdVJWNmhFWkd5a0pIbUdjN3VpRy13ZjJNazl0NGF2S21xMEN6V1I4U0RvVUdpeDE3cW1MZjJ2TjZJcWJHbTNxSWZxblljTTZfcjB0TGZFUzRKYjBIX2VJb1RETmlNUjg2Q3FkYnFITnBJSUpLejdkRjZ2QVFfMVp5STlCVjRIZUtaZTbSAY4CQVVfeXFMUHh2T2dCSURsbWJ3V2c5c2lJRllYUFhCSVkxZGJnV0ZLMFFpTTR6U3ItbjB3d3RhNlNVVVR5bWNxWGJ6bnBUUXBLTm1EclZXVm5kZktrUTZCU0tHRnZTMm1zajVDc3ZnR3dHeU04YlFtd2pkT1dqbmIwWTRWeEp0bXdqNFVqN2Q0VXRlcFdmU3RSN3FmWkk1V01GbzJhb1hCeEo1ZUFKMUQ1STMwM0xRRGNRX0xFRGROZE9ZZ2hCeDJzWU5YQlFBdjExcWg4QzVLOUl4ZjVxdGk1Y3ZEVnpkaGJQZlZBcHF5M05qRGE5UzFybndJaXotOVlwdjhoYUFXZjlGRnZpUVlKQ0l4R19B?oc=5",
+      "source": "Motor EL PAÍS",
+      "pubDate": "2026-12-04T08:00:00+00:00",
       "category": "Tecnología"
     }
   ]
