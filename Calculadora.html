@@ -511,7 +511,8 @@ footer a{color:#aab7c7}
 </style>
 <style>.ac-policy-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem .6rem;padding:1rem;max-width:100%;font:14px/1.6 system-ui,sans-serif;color:#bfcad7}.ac-policy-nav a{color:inherit;text-decoration:underline}.ac-skip{position:fixed;left:8px;top:8px;transform:translateY(-180%);z-index:10000;padding:10px;background:#fff;color:#111;font-weight:700}.ac-skip:focus{transform:none}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #58baff;outline-offset:3px}.ac-example{max-width:70rem;margin:1.25rem auto;padding:1.1rem;border:1px solid #46515e;border-radius:12px;overflow-wrap:anywhere}.ac-example h2{margin-bottom:.5rem}.ac-example p{line-height:1.6} @media(max-width:400px){.ac-policy-nav{overflow-wrap:anywhere}.ac-example{padding:.8rem} } </style>
 <style>.layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}.layout>*{min-width:0}.layout>.ac-example{grid-column:1/-1;width:100%;max-width:100%}body{overflow-wrap:anywhere}@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}}@media(max-width:350px){.metrics{grid-template-columns:minmax(0,1fr)}header{flex-wrap:wrap}}</style>
-</head>
+<script src="/eventos.js" defer></script>
+<script src="/viajes-guardados.js" defer></script></head>
 
 <body>
 <a class="ac-skip" href="#ac-main">Saltar al contenido</a>
@@ -660,6 +661,13 @@ footer a{color:#aab7c7}
 
       </div>
 
+      <button id="downloadTrip" type="button" class="btn" hidden>Descargar presupuesto</button>
+      <div id="tripActions" hidden>
+        <button id="shareTrip" type="button" class="btn">Preparar enlace</button>
+        <button id="saveTrip" type="button" class="btn">Guardar en este dispositivo</button>
+      </div>
+      <label id="tripLinkBox" hidden>Enlace al presupuesto<input id="tripLink" type="url" readonly></label>
+      <p id="tripActionStatus" role="status"></p>
       <div class="result-message" id="resultMessage">
         <span class="message-icon">ⓘ</span>
         <span>Introduce los datos y pulsa «Calcular mi viaje» para obtener tu presupuesto.</span>
@@ -668,7 +676,13 @@ footer a{color:#aab7c7}
     </div>
   </aside>
 
+<p class="ac-example"><a href="kilometraje.html#consumo">Calcula el consumo real de tu vehículo</a> antes de preparar el presupuesto.</p>
 <section class="ac-example"><h2>Ejemplo que puedes reproducir</h2><p>Introduce 150 km, ida y vuelta, 6,5 L/100 km, 1,60 €/L y 4 personas. La distancia resultante es 300 km, el consumo 19,5 L y el coste de combustible 31,20 €. Por persona son 7,80 €.</p><p><strong>Limitaciones:</strong> Si añades 12 € en peajes y 4 € de aparcamiento, el total sube a 47,20 € (11,80 € por persona). No incluye el desgaste salvo que lo registres como gasto adicional. Si un trayecto requiere desvíos, cambia la distancia antes de compararlo. <a href="guias.html#presupuesto-viaje">Consulta la guía de presupuesto</a>.</p></section>
+<section class="ac-example" aria-labelledby="historyTitle">
+<h2 id="historyTitle">Presupuestos guardados</h2>
+<p>Puedes guardar hasta diez presupuestos en este navegador. El enlace compartido contiene únicamente los importes y valores numéricos de la calculadora.</p>
+<ul id="tripHistory"></ul><button id="clearTrips" type="button" class="btn" hidden>Borrar historial de presupuestos</button>
+</section>
 </main>
 
 <!-- EJEMPLOS -->
@@ -738,7 +752,7 @@ footer a{color:#aab7c7}
     <strong>Importante:</strong> el resultado es una estimación.
     El consumo real puede variar según la velocidad, el tráfico,
     la carga, la conducción y las condiciones de la carretera.
-    No incluye peajes, aparcamiento ni otros gastos.
+    El presupuesto suma los peajes, el aparcamiento y los demás gastos que introduzcas en el formulario.
   </p>
 </section>
 
@@ -766,6 +780,17 @@ const number = value =>
   });
 
 let hasCalculated = false;
+let tripRows = [];
+el("downloadTrip").addEventListener("click", () => {
+  if (!tripRows.length) return;
+  const csv = ["Concepto;Resultado", ...tripRows.map(row => row.join(";"))].join("\r\n");
+  const href = URL.createObjectURL(new Blob(["\ufeff" + csv], {type:"text/csv;charset=utf-8"}));
+  const link = document.createElement("a");
+  link.href = href;
+  link.download = "presupuesto-viaje-autocifra.csv";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(href), 1000);
+});
 
 // Solo se ejecuta al enviar el formulario o pulsar el botón.
 function calculateTrip(event) {
@@ -856,10 +881,18 @@ function calculateTrip(event) {
   el("resultStatus").innerHTML =
     '<span class="status-dot"></span> Calculado';
 
+  tripRows = [["Distancia (km)", number(totalDistance)], ["Combustible (L)", number(litres)], ["Combustible", euro(fuelOnly)], ["Peajes y otros gastos", euro(tolls + otherCosts)], ["Coste total", euro(totalCost)], ["Por persona", euro(costPerPerson)], ["Por km", euro(costPerKm)]];
+  el("downloadTrip").hidden = false;
   hasCalculated = true;
+  el("tripForm").dispatchEvent(new CustomEvent("trip-calculated"));
+  window.autocifraEvent?.("calculate_trip");
 }
 
 function showError(text) {
+  tripRows = [];
+  el("downloadTrip").hidden = true;
+  el("tripActions").hidden = true;
+  el("tripLinkBox").hidden = true;
   const message = el("resultMessage");
   message.classList.add("error");
   message.innerHTML =
@@ -873,6 +906,10 @@ function showError(text) {
 // Al modificar datos, NO se recalcula.
 // Solo se informa de que los resultados anteriores pueden estar desactualizados.
 function markResultsOutdated() {
+  tripRows = [];
+  el("downloadTrip").hidden = true;
+  el("tripActions").hidden = true;
+  el("tripLinkBox").hidden = true;
   if (!hasCalculated) return;
 
   const message = el("resultMessage");

@@ -119,6 +119,7 @@ footer a{color:var(--accent)}
     <p class="notice">Los precios dependen de la información publicada por las estaciones. Comprueba el precio en el surtidor antes de repostar.</p>
   </section>
 
+  <button id="retryStations" type="button" class="secondary" hidden>Volver a consultar precios</button>
   <div id="status" class="status" role="status" aria-live="polite">Conectando con el servicio oficial de precios...</div>
 
   <section>
@@ -149,7 +150,7 @@ footer a{color:var(--accent)}
 
 <footer>
   <p>AutoCifra · Información para conductores</p>
-  <p><a href="https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/help" target="_blank" rel="noopener noreferrer">Consultar el servicio oficial de precios</a></p>
+  <p><a href="https://geoportalgasolineras.es/" target="_blank" rel="noopener noreferrer">Consultar el servicio oficial de precios</a></p>
   <p>Los precios se muestran con fines informativos y pueden cambiar.</p>
 <nav class="ac-policy-nav" aria-label="Enlaces útiles y legales"><a href="/">Inicio</a> · <a href="/guias.html">Guías</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/cookies.html">Cookies</a> · <a href="/#configurar-cookies">Configurar cookies</a> · <a href="/#contacto">Contacto</a></nav></footer>
 
@@ -333,7 +334,11 @@ footer a{color:var(--accent)}
     results.appendChild(fragment);
   }
 
+  const retryStations = document.getElementById("retryStations");
+  retryStations.addEventListener("click", loadStations);
+
   async function loadStations() {
+    retryStations.hidden = true;
     searchBtn.disabled = true;
     setStatus("Consultando los precios publicados por el servicio oficial...");
     results.innerHTML = '<div class="empty">Cargando estaciones de servicio...</div>';
@@ -341,13 +346,22 @@ footer a{color:var(--accent)}
     try {
       const data = await getJson(API + "EstacionesTerrestres/");
       stations = stationList(data);
-      if (!stations.length) throw new Error("La respuesta no contiene estaciones.");
+      if (!stations.length) {
+        loaded = false;
+        retryStations.hidden = false;
+        count.textContent = "";
+        setStatus("El servicio oficial respondió sin estaciones. Vuelve a consultar más tarde o abre el Geoportal.", true);
+        results.innerHTML = '<div class="empty"><a href="https://geoportalgasolineras.es/">Consultar el Geoportal de Gasolineras</a></div>';
+        return;
+      }
       loaded = true;
       loadProvinces();
-      setStatus("Datos recibidos. Puedes filtrar y ordenar las estaciones por el precio más bajo.");
+      const date = typeof data.Fecha === "string" && data.Fecha.trim() ? data.Fecha.trim() : "no facilitada";
+      setStatus("Fecha indicada por el servicio oficial: " + date + ". Selecciona una provincia para consultar los precios publicados.");
       render();
     } catch (error) {
       loaded = false;
+      retryStations.hidden = false;
       setStatus(
         "No se han podido cargar los precios automáticamente. El servicio oficial puede estar temporalmente inaccesible o bloquear la conexión desde esta página. No mostramos precios inventados. Puedes consultar los datos en la web oficial.",
         true

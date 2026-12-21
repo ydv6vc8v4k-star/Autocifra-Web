@@ -187,7 +187,7 @@ footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
 }
 </style>
 <style>.ac-policy-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem .6rem;padding:1rem;max-width:100%;font:14px/1.6 system-ui,sans-serif;color:#bfcad7}.ac-policy-nav a{color:inherit;text-decoration:underline}.ac-skip{position:fixed;left:8px;top:8px;transform:translateY(-180%);z-index:10000;padding:10px;background:#fff;color:#111;font-weight:700}.ac-skip:focus{transform:none}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #58baff;outline-offset:3px}.ac-example{max-width:70rem;margin:1.25rem auto;padding:1.1rem;border:1px solid #46515e;border-radius:12px;overflow-wrap:anywhere}.ac-example h2{margin-bottom:.5rem}.ac-example p{line-height:1.6} @media(max-width:400px){.ac-policy-nav{overflow-wrap:anywhere}.ac-example{padding:.8rem} } </style>
-</head>
+<script src="/eventos.js" defer></script></head>
 
 <body>
 <a class="ac-skip" href="#ac-main">Saltar al contenido</a>
@@ -339,6 +339,7 @@ footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
           </div>
         </form>
         <div id="diagnosticResult" class="result" aria-live="polite"></div>
+        <button id="downloadDiagnostic" type="button" class="btn" hidden>Descargar resumen para el taller</button>
       </div>
 
       <aside class="panel">
@@ -787,6 +788,16 @@ popular.forEach(code=>{
 /* DIAGNÓSTICO POR SÍNTOMAS */
 const diagnosticForm=document.getElementById("diagnosticForm");
 const diagnosticResult=document.getElementById("diagnosticResult");
+const downloadDiagnostic=document.getElementById("downloadDiagnostic");
+downloadDiagnostic.addEventListener("click",()=>{
+  const text = "Resumen orientativo de AutoCifra para el taller\n\n" + diagnosticResult.innerText;
+  const href=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));
+  const link=document.createElement("a");
+  link.href=href;
+  link.download="resumen-para-el-taller.txt";
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(href),1000);
+});
 
 function addUnique(list,text){
   if(!list.includes(text))list.push(text);
@@ -922,9 +933,11 @@ diagnosticForm.addEventListener("submit",event=>{
   }
   const disclaimer=appendText(diagnosticResult,"div","Este resultado es orientativo. No confirma una avería ni sustituye una diagnosis profesional. No cambies piezas solo por esta estimación.");
   disclaimer.className="notice";
+  downloadDiagnostic.hidden=false;
   diagnosticResult.scrollIntoView({behavior:"smooth",block:"start"});
 });
 diagnosticForm.addEventListener("reset",()=>{
+  downloadDiagnostic.hidden=true;
   diagnosticResult.style.display="none";
   diagnosticResult.innerHTML="";
 });
