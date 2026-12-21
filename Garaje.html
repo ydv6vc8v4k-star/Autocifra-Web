@@ -228,7 +228,7 @@ input[type=file]{padding:10px;background:#0b1420;border:1px dashed #40536a;borde
 <style>.ac-policy-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem .6rem;padding:1rem;max-width:100%;font:14px/1.6 system-ui,sans-serif;color:#bfcad7}.ac-policy-nav a{color:inherit;text-decoration:underline}.ac-skip{position:fixed;left:8px;top:8px;transform:translateY(-180%);z-index:10000;padding:10px;background:#fff;color:#111;font-weight:700}.ac-skip:focus{transform:none}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #58baff;outline-offset:3px}.ac-example{max-width:70rem;margin:1.25rem auto;padding:1.1rem;border:1px solid #46515e;border-radius:12px;overflow-wrap:anywhere}.ac-example h2{margin-bottom:.5rem}.ac-example p{line-height:1.6} @media(max-width:400px){.ac-policy-nav{overflow-wrap:anywhere}.ac-example{padding:.8rem} } </style>
 <link rel="canonical" href="https://autocifra.es/Garaje.html">
 <meta name="robots" content="noindex,follow">
-</head>
+<script src="/eventos.js" defer></script></head>
 
 <body>
 <div id="authScreen" class="auth-screen">
@@ -438,6 +438,7 @@ $('authForm').addEventListener('submit',async e=>{
    const display=$('authName').value.trim()||email.split('@')[0];
    const {data,error}=await sb.auth.signUp({email,password,options:{data:{display_name:display}}});
    if(error)throw error;
+   window.autocifraEvent?.('sign_up_submitted');
    if(!data.session){toast('Cuenta creada. Revisa tu correo para confirmar el registro.');return;}
    toast('Cuenta creada correctamente.');
   }else{

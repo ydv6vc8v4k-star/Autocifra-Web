@@ -22,12 +22,13 @@ p,li{color:var(--soft)}.search{display:grid;gap:.35rem;margin:1.5rem 0}.search i
 </head>
 <body>
 <a class="ac-skip" href="#ac-main">Saltar al contenido</a>
-<header><a class="brand" href="/">AUTO<span>CIFRA</span></a><nav aria-label="Principal"><a href="coste-coche.html">Comparar coches</a><a href="noticias.html">Noticias</a></nav></header>
+<header><a class="brand" href="/">AUTO<span>CIFRA</span></a><nav aria-label="Principal"><a href="coste-coche.html">Comparar coches</a><a href="noticias.html">Recursos oficiales</a></nav></header>
 <main id="ac-main">
 <h1>Guías para conductores</h1>
 <p>Busca por lo que te ocurre o por lo que quieres calcular.</p>
 <div class="search"><label for="guide-search">Buscar una guía</label><input id="guide-search" type="search" placeholder="Ej. presión baja, diésel, peajes" aria-describedby="search-status"><div id="search-status" aria-live="polite"></div></div>
 <div class="guides" id="guides">
+<article class="guide" data-search="coste kilometraje anual mensual electricidad gasolina diésel mantenimiento"><span class="topic">Coste y planificación</span><h2>De la lectura del odómetro al presupuesto anual</h2><p>Registra dos lecturas separadas por un periodo representativo. Si recorres 600 km en 30 días, la proyección es 7.300 km al año. Usa esa cifra para estimar energía y gastos fijos sin duplicar financiación y depreciación.</p><p><a href="kilometraje.html#kilometraje">Calcula kilometraje</a> · <a href="kilometraje.html#energia">Compara tipos de energía</a> · <a href="kilometraje.html#mantenimiento">Planifica las revisiones</a>.</p></article>
 <article class="guide" id="leer-codigo-obd" data-search="fallo avería obd obd2 escáner p0300 p0301 p0420 código diagnóstico"><span class="topic">Diagnóstico</span><h2>Qué anotar cuando el lector OBD2 muestra un código</h2><p>Anota el código completo y el vehículo (marca, modelo, año y motor). Registra cuándo apareció el aviso y qué otros códigos muestra el lector. Si ofrece una captura de datos del momento del fallo, guárdala para la consulta en el taller.</p><p>P0300 y P0301 no son lo mismo: el primero se relaciona con fallos de combustión aleatorios o múltiples; el segundo señala el cilindro 1. Ninguno identifica por sí solo qué componente ha fallado. No borres los datos solo para apagar el aviso.</p><p><a href="fallos.html#tab-obd">Abrir el buscador de códigos OBD2</a>.</p></article>
 <article class="guide" id="presion-neumaticos" data-search="ruedas presión baja inflar aire cubierta tpms sensor pinchazo neumático desinflado">
 <span class="topic">Mantenimiento</span><h2>Cómo comprobar la presión de los neumáticos</h2>
@@ -58,7 +59,7 @@ p,li{color:var(--soft)}.search{display:grid;gap:.35rem;margin:1.5rem 0}.search i
 </div>
 <p id="no-guide" hidden>Por ahora no tenemos una guía para esa búsqueda. Prueba con un síntoma o una palabra más corta. También puedes <a href="mailto:Autocifra.es@autocifra.es?subject=Sugerencia%20de%20gu%C3%ADa">sugerir una guía</a>.</p>
 </main>
-<footer><a href="/">Inicio</a><a href="noticias.html">Noticias</a><a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso legal</a><nav class="ac-policy-nav" aria-label="Enlaces útiles y legales"><a href="/">Inicio</a> · <a href="/guias.html">Guías</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/cookies.html">Cookies</a> · <a href="/#configurar-cookies">Configurar cookies</a> · <a href="/#contacto">Contacto</a></nav></footer>
+<footer><a href="/">Inicio</a><a href="noticias.html">Recursos oficiales</a><a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso legal</a><nav class="ac-policy-nav" aria-label="Enlaces útiles y legales"><a href="/">Inicio</a> · <a href="/guias.html">Guías</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/cookies.html">Cookies</a> · <a href="/#configurar-cookies">Configurar cookies</a> · <a href="/#contacto">Contacto</a></nav></footer>
 <script>
 const search = document.getElementById("guide-search");
 function normalize(text) {

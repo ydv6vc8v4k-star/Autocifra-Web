@@ -36,7 +36,7 @@ table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:ri
 <p class="intro">Compara dos vehículos durante el mismo periodo. Verás cuánto pesa la pérdida de valor, cuánto gastarías en energía y qué opción sale mejor con tu kilometraje. Los datos se calculan aquí, sin cuenta.</p>
 <form id="cost-form">
 <div class="shared">
-<label>Kilómetros al año<input id="km" type="number" min="1" max="300000" value="15000" required></label>
+<label>Kilómetros al año<input id="km" type="number" min="0" max="300000" value="15000" required></label>
 <label>Años de uso<input id="years" type="number" min="1" max="30" value="5" required></label>
 </div>
 <div class="comparison" id="vehicles"></div>
@@ -98,7 +98,7 @@ function calculate() {
     const recurring = (n.insurance + n.service + n.extra) * years;
     const total = value + energy + recurring + n.finance;
     return {name:panel.querySelector("[data-name]").value.trim() || "Coche " + (i ? "B" : "A"),
-      values:[value,energy,recurring,n.finance,total,total / (years * 12),total / distance],total,fixed:value+recurring+n.finance,perKm:n.consumption*n.price/100};
+      values:[value,energy,recurring,n.finance,total,total / (years * 12),distance > 0 ? total / distance : null],total,fixed:value+recurring+n.finance,perKm:n.consumption*n.price/100};
   });
   const difference = Math.abs(cars[0].total - cars[1].total);
   const cheaper = cars[cars[0].total <= cars[1].total ? 0 : 1].name;
@@ -113,8 +113,8 @@ function calculate() {
     heading.scope = "row";
     heading.textContent = label;
     row.append(heading);
-    for (const car of cars) row.insertCell().textContent = euros.format(car.values[i]);
-    exportRows.push([label,...cars.map(car => car.values[i].toFixed(2).replace(".",","))]);
+    for (const car of cars) row.insertCell().textContent = car.values[i] === null ? "No aplicable" : euros.format(car.values[i]);
+    exportRows.push([label,...cars.map(car => car.values[i] === null ? "" : car.values[i].toFixed(2).replace(".",","))]);
     return row;
   }));
   const [a,b]=cars, df=a.fixed-b.fixed, dv=a.perKm-b.perKm;const threshold=-df/(dv*years);const kmFormat=new Intl.NumberFormat("es-ES",{maximumFractionDigits:0});

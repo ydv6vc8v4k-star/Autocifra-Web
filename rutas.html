@@ -440,7 +440,7 @@ Estimación basada en los datos introducidos. No incluye peajes, aparcamiento, d
 <div class="cards" id="savedCards"></div>
 </section>
 
-<section class="ac-example"><h2>Cómo preparar el recorrido</h2><p>Introduce origen, destino y paradas en el orden del viaje. La distancia se calcula con el servicio de rutas por carretera; añade la vuelta si vas a presupuestar un viaje de ida y regreso.</p><p><strong>Limitaciones:</strong> No utiliza tráfico en directo ni garantiza que una carretera esté abierta o permitida para tu vehículo. Antes de salir contrasta restricciones, estado de carretera y peajes. Si falla el mapa, puedes <a href="Calculadora.html">calcular manualmente el presupuesto</a>.</p></section>
+<section class="ac-example"><h2>Cómo preparar el recorrido</h2><p>Introduce origen, destino y paradas en el orden del viaje. La distancia se calcula con el servicio de rutas por carretera; añade la vuelta si vas a presupuestar un viaje de ida y regreso.</p><p><strong>Limitaciones:</strong> OSRM estima itinerarios con un perfil de conducción por carretera. El selector de coche o moto se usa para los datos y costes, y no selecciona un perfil específico para motos. Los resultados no incluyen tráfico en directo ni garantizan que una carretera esté abierta o permitida para tu vehículo. Antes de salir contrasta restricciones, estado de carretera y peajes. Si falla el mapa, puedes <a href="Calculadora.html">calcular manualmente el presupuesto</a>.</p></section>
 </main>
 
 <footer>
@@ -498,7 +498,8 @@ return [+a[0].lon,+a[0].lat];
 }
 
 function dur(m){
-let h=Math.floor(m/60),r=Math.round(m%60);
+const total = Math.round(m);
+let h=Math.floor(total/60),r=total%60;
 return h?`${h} h ${r} min`:`${r} min`;
 }
 
@@ -519,6 +520,7 @@ b.disabled=true;
 b.textContent='CALCULANDO…';
 
 try{
+if (places.length > 7) throw Error("Introduce un máximo de cinco paradas intermedias.");
 let coords=[];
 for(let i=0;i<places.length;i++){if(i)await new Promise(resolve=>setTimeout(resolve,1100));coords.push(await geo(places[i]));}
 
