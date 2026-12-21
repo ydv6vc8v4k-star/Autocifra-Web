@@ -517,6 +517,8 @@ return;
 
 let b=$('calculate');
 b.disabled=true;
+$('clear').disabled=true;
+resetRouteResult();
 b.textContent='CALCULANDO…';
 
 try{
@@ -530,6 +532,7 @@ let res=await fetch(u,{signal:AbortSignal.timeout(15000)}),j=await res.json();
 if(!res.ok||j.code!=='Ok'||!j.routes?.length)throw Error('No se encontró un recorrido.');
 
 let r=j.routes[0];
+if(!Number.isFinite(r.distance)||!Number.isFinite(r.duration)||r.distance<0||r.duration<0||!r.geometry)throw Error('El proveedor devolvió un recorrido incompleto. Puedes introducir la distancia manualmente.');
 
 last={
 origin:places[0],
@@ -544,6 +547,7 @@ price:Number($('price').value)||0
 
 if(layer && map)map.removeLayer(layer);
 if(map)pins.forEach(p=>map.removeLayer(p));
+pins=[];
 
 layer=L.geoJSON(r.geometry,{style:{color:'#ff642e',weight:5}}).addTo(map);
 
@@ -564,9 +568,11 @@ $('cPrice').value=last.price||1.6;
 say('Ruta calculada. Revisa el trazado antes de salir.');
 
 }catch(e){
-say(e.message||'Error calculando la ruta.');
+resetRouteResult();
+say((e.message||'Error calculando la ruta.')+' Puedes introducir la distancia manualmente.');
 }finally{
 b.disabled=false;
+$('clear').disabled=false;
 b.textContent='CALCULAR RUTA ↗';
 }
 };
@@ -589,17 +595,22 @@ updatePlanCost();
 $('clear').onclick=()=>{
 ['origin','destination','consumption'].forEach(i=>$(i).value='');
 $('stops').innerHTML='';
+resetRouteResult();
+say('Formulario limpio.');
+};
+
+function resetRouteResult(){
 last=null;
 
-if(layer)map.removeLayer(layer);
+if(layer&&map)map.removeLayer(layer);
+layer=null;
 if(map)pins.forEach(p=>map.removeLayer(p));
 pins=[];
 
 $('km').textContent='— km';
 $('time').textContent='—';
 $('cost').textContent='— €';
-say('Formulario limpio.');
-};
+}
 
 $('toCosts').onclick=()=>tab('costs');
 
