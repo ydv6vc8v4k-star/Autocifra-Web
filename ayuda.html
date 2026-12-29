@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Centro del Motor AutoCifra: guías de mecánica, averías, mantenimiento y curiosidades sobre coches y motos.">
-<title>Centro del Motor | AutoCifra</title>
+<title>Ayuda con averías y mantenimiento | AutoCifra</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -249,7 +249,7 @@ footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:#66
   <div class="hero">
     <div class="hero-content">
       <div class="eyebrow">EL MOTOR, EXPLICADO DE OTRA FORMA</div>
-      <h1>Entiende lo que<br>conduces.</h1>
+      <h1>Ayuda con tu coche o moto</h1>
       <p>Resuelve dudas sobre tu coche o moto, aprende mecánica y descubre lo que hay detrás de cada motor.</p>
       <div class="actions">
         <button class="btn btn-orange" data-go="help">Buscar una respuesta →</button>
@@ -262,10 +262,20 @@ footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:#66
   <div class="search-panel">
     <div class="eyebrow">¿QUÉ QUIERES SABER?</div>
     <div class="search-wrap" style="margin-top:12px">
-      <input id="globalSearch" placeholder="Ej. ¿Por qué pierde potencia mi coche?">
+      <input id="globalSearch" aria-label="Buscar una duda sobre tu vehículo" placeholder="Ej. ¿Por qué pierde potencia mi coche?">
       <button class="btn btn-orange" id="globalSearchButton">Buscar</button>
     </div>
   </div>
+
+  <section class="ac-example" aria-labelledby="preparar-consulta">
+    <h2 id="preparar-consulta">Qué apuntar antes de consultar una avería</h2>
+    <p>En vez de «hace un ruido», anota cuándo empezó, si ocurre con el motor frío o caliente y qué estabas haciendo. Por ejemplo: «Al frenar despacio en el primer trayecto de la mañana se oye un chirrido delante». Añade el kilometraje y los trabajos recientes que puedan ayudar a reproducirlo.</p>
+    <ul>
+      <li><a href="testigos-coche.html">Ha aparecido un testigo</a>. Consulta el manual de tu modelo para identificarlo y seguir las indicaciones del fabricante.</li>
+      <li><a href="fallos.html#tab-obd">Ya tienes un código del lector OBD2</a>. Guarda el código exacto y los datos que haya registrado el lector para explicar lo que ocurrió.</li>
+      <li><a href="mantenimiento-coche.html">Quieres saber qué revisión toca</a>. Busca la fecha y el kilometraje de la última intervención en la factura o el historial de mantenimiento.</li>
+    </ul>
+  </section>
 
   <div class="feature-strip">
     <article class="feature-main">
