@@ -228,7 +228,7 @@ input[type=file]{padding:10px;background:#0b1420;border:1px dashed #40536a;borde
 <style>.ac-policy-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem .6rem;padding:1rem;max-width:100%;font:14px/1.6 system-ui,sans-serif;color:#bfcad7}.ac-policy-nav a{color:inherit;text-decoration:underline}.ac-skip{position:fixed;left:8px;top:8px;transform:translateY(-180%);z-index:10000;padding:10px;background:#fff;color:#111;font-weight:700}.ac-skip:focus{transform:none}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #58baff;outline-offset:3px}.ac-example{max-width:70rem;margin:1.25rem auto;padding:1.1rem;border:1px solid #46515e;border-radius:12px;overflow-wrap:anywhere}.ac-example h2{margin-bottom:.5rem}.ac-example p{line-height:1.6} @media(max-width:400px){.ac-policy-nav{overflow-wrap:anywhere}.ac-example{padding:.8rem} } </style>
 <link rel="canonical" href="https://autocifra.es/Garaje.html">
 <meta name="robots" content="noindex,follow">
-</head>
+<script src="/eventos.js" defer></script></head>
 
 <body>
 <div id="authScreen" class="auth-screen">
@@ -237,7 +237,7 @@ input[type=file]{padding:10px;background:#0b1420;border:1px dashed #40536a;borde
   <div class="eyebrow" style="margin-top:25px">ACCESO DE USUARIO</div>
   <h1 id="authTitle">Entra en tu garaje</h1>
   <p class="muted small" id="authSubtitle">Gestiona tus vehículos y conecta con la comunidad del motor.</p>
-  <div class="auth-tabs">
+  <div id="authControls"><div class="auth-tabs">
    <button class="btn active" id="loginTab" type="button">Iniciar sesión</button>
    <button class="btn" id="registerTab" type="button">Crear cuenta</button>
   </div>
@@ -249,6 +249,12 @@ input[type=file]{padding:10px;background:#0b1420;border:1px dashed #40536a;borde
   </form>
   <button class="btn btn-blue" style="width:100%;margin-top:10px" id="googleLogin">Continuar con Google</button>
   <button class="btn" style="width:100%;margin-top:10px" id="forgotPassword">He olvidado mi contraseña</button>
+  </div>
+  <form id="recoveryForm" class="hidden">
+   <div class="field"><label for="newPassword">Nueva contraseña</label><input id="newPassword" type="password" minlength="6" required autocomplete="new-password"></div>
+   <div class="field"><label for="confirmPassword">Confirma la nueva contraseña</label><input id="confirmPassword" type="password" minlength="6" required autocomplete="new-password"></div>
+   <button class="btn btn-primary" id="recoverySubmit" type="submit">Guardar contraseña</button>
+  </form>
   <p class="muted small" style="margin-top:17px">Tu perfil comienza en privado. Puedes cambiar la visibilidad cuando quieras.</p>
  </div>
 </div>
@@ -415,8 +421,11 @@ const run=async promise=>{const {data,error}=await promise;if(error)throw error;
 
 let user=null,profile=null,vehicles=[],maintenances=[],modifications=[],expenses=[],posts=[],notifications=[];
 let modalHandler=null,starting=false,feedBusy=false;
+let recoveringPassword=false;
 
 function showAuth(mode='login'){
+ $('authControls').classList.remove('hidden');
+ $('recoveryForm').classList.add('hidden');
  $('loginTab').classList.toggle('active',mode==='login');
  $('registerTab').classList.toggle('active',mode==='register');
  $('nameField').classList.toggle('hidden',mode!=='register');
@@ -438,6 +447,7 @@ $('authForm').addEventListener('submit',async e=>{
    const display=$('authName').value.trim()||email.split('@')[0];
    const {data,error}=await sb.auth.signUp({email,password,options:{data:{display_name:display}}});
    if(error)throw error;
+   window.autocifraEvent?.('sign_up_submitted');
    if(!data.session){toast('Cuenta creada. Revisa tu correo para confirmar el registro.');return;}
    toast('Cuenta creada correctamente.');
   }else{
@@ -449,8 +459,23 @@ $('authForm').addEventListener('submit',async e=>{
 });
 
 $('googleLogin').onclick=async()=>{
- try{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}
+ const button=$('googleLogin');
+ button.disabled=true;
+ try{
+  const response=await fetch(SUPABASE_URL+'/auth/v1/settings',{
+   headers:{apikey:SUPABASE_ANON_KEY},signal:AbortSignal.timeout(8000)
+  });
+  if(!response.ok)throw Error('No se pudo consultar la disponibilidad. Inténtalo de nuevo.');
+  const settings=await response.json();
+  if(settings.external?.google===false){
+   toast('El acceso con Google no está habilitado. Puedes iniciar sesión con correo y contraseña.',true);
+   return;
+  }
+  const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+  if(error)throw error;
+ }
  catch(e){fail('Google',e);}
+ finally{button.disabled=false;}
 };
 $('forgotPassword').onclick=async()=>{
  const email=$('authEmail').value.trim();if(!email)return toast('Escribe tu correo electrónico primero.',true);
@@ -473,7 +498,7 @@ async function ensureProfile(){
 }
 
 async function startApp(){
- if(starting)return;
+ if(starting||recoveringPassword)return;
  starting=true;
  try{
   const {data:{user:currentUser},error}=await sb.auth.getUser();
@@ -481,6 +506,7 @@ async function startApp(){
   if(!currentUser){showAuth('login');return;}
   user=currentUser;
   await ensureProfile();
+  if(recoveringPassword)return;
   $('authScreen').classList.add('hidden');$('app').classList.remove('hidden');
   $('sideName').textContent=profile.display_name||profile.username;
   $('sideEmail').textContent=user.email||'';
@@ -490,9 +516,43 @@ async function startApp(){
  finally{starting=false;}
 }
 
+$('recoveryForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(!recoveringPassword)return;
+ const password=$('newPassword').value;
+ if(password!==$('confirmPassword').value){
+  toast('Las contraseñas no coinciden.',true);
+  $('confirmPassword').focus();
+  return;
+ }
+ const button=$('recoverySubmit');
+ button.disabled=true;
+ try{
+  const {error}=await sb.auth.updateUser({password});
+  if(error)throw error;
+  $('recoveryForm').reset();
+  recoveringPassword=false;
+  showAuth('login');
+  toast('Contraseña actualizada.');
+  await startApp();
+ }catch(error){fail('Recuperación',error);}
+ finally{button.disabled=false;}
+});
+
 sb.auth.onAuthStateChange((event,session)=>{
+ if(event==='PASSWORD_RECOVERY'&&session?.user){
+  recoveringPassword=true;
+  $('authScreen').classList.remove('hidden');
+  $('app').classList.add('hidden');
+  $('authControls').classList.add('hidden');
+  $('recoveryForm').classList.remove('hidden');
+  $('authTitle').textContent='Cambia tu contraseña';
+  $('authSubtitle').textContent='Introduce y confirma la nueva contraseña.';
+  $('newPassword').focus();
+  return;
+ }
  if(session?.user&&(event==='SIGNED_IN'||event==='INITIAL_SESSION'))setTimeout(startApp,0);
- if(!session){user=null;profile=null;$('authScreen').classList.remove('hidden');$('app').classList.add('hidden');}
+ if(!session){recoveringPassword=false;showAuth('login');user=null;profile=null;$('authScreen').classList.remove('hidden');$('app').classList.add('hidden');}
 });
 
 async function uploadImage(file,folder){
@@ -939,6 +999,7 @@ $('readAllNotifications').onclick=async()=>{
 async function boot(){
  const {data:{session},error}=await sb.auth.getSession();
  if(error)throw error;
+ if(recoveringPassword)return;
  if(session?.user)await startApp();else showAuth('login');
 }
 boot().catch(e=>fail('Inicio',e));
